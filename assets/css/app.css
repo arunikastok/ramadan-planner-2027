@@ -109,6 +109,10 @@ body.dark .bottomnav button.active{color:var(--accent)}
   .top-actions{gap:6px;flex:none}
   .chip-btn{padding:7px 11px;max-width:32vw}
   .chip-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #guideBtn{display:none}
+  .hero-art{top:auto;height:190px}
+  .hero-inner{padding:24px 20px 170px}
+  .daybar-row{flex-wrap:wrap}
 }
 
 /* ---------- Judul halaman ---------- */

@@ -85,6 +85,135 @@
     };
   }
 
+  /* Sanitasi state dari localStorage/backup: semua field dipaksa ke tipe dan
+     rentang yang aman sebelum dirender, supaya file cadangan yang rusak atau
+     jahat tidak bisa menyuntikkan markup lewat field numerik/enum. */
+  function sanitizeState(s) {
+    function num(v, min, max, def) {
+      var n = Number(v);
+      if (!isFinite(n)) return def;
+      return Math.min(max, Math.max(min, n));
+    }
+    function int(v, min, max, def) { return Math.round(num(v, min, max, def)); }
+    function str(v, max) { return String(v == null ? "" : v).slice(0, max || 200); }
+    function obj(v) { return v && typeof v === "object" && !Array.isArray(v) ? v : {}; }
+    function arr(v, max) { return Array.isArray(v) ? v.slice(0, max || 500) : []; }
+    var set = obj(s.settings);
+    s.settings = {
+      name: str(set.name, 60),
+      city: DATA.CITIES.some(function (c) { return c[0] === set.city; }) ? set.city : "Jakarta",
+      startDate: /^\d{4}-\d{2}-\d{2}$/.test(set.startDate) ? set.startDate : "2027-02-08",
+      duration: Number(set.duration) === 29 ? 29 : 30,
+      targetPages: int(set.targetPages, 1, 5000, 604),
+      portions: int(set.portions, 1, 50, 2),
+      dark: !!set.dark
+    };
+    s.selectedDay = int(s.selectedDay, 1, 30, 1);
+    s.week = int(s.week, 1, 5, 1);
+    s.view = ["beranda", "ibadah", "menu", "keuangan", "mudik", "rekap"].indexOf(s.view) >= 0 ? s.view : "beranda";
+    var days = {};
+    Object.keys(obj(s.days)).forEach(function (k) {
+      var dNum = int(k, 1, 30, 0);
+      if (!dNum) return;
+      var d = obj(s.days[k]);
+      var ibadah = {};
+      Object.keys(obj(d.ibadah)).forEach(function (ik) { ibadah[str(ik, 60)] = !!d.ibadah[ik]; });
+      var menu = {};
+      ["sahur", "takjil", "berbuka"].forEach(function (slot) {
+        var m = obj(obj(d.menu)[slot]);
+        if (m.kind === "preset" && typeof m.id === "string") {
+          menu[slot] = { kind: "preset", id: str(m.id, 80) };
+        } else if (m.kind === "custom") {
+          menu[slot] = {
+            kind: "custom",
+            name: str(m.name, 120) || "Menu sendiri",
+            bahan: arr(m.bahan, 40).map(function (b) {
+              b = Array.isArray(b) ? b : [];
+              return [str(b[0], 80), num(b[1], 0, 100000, 0), str(b[2], 30) || "buah"];
+            }).filter(function (b) { return b[0]; })
+          };
+        }
+      });
+      days[dNum] = {
+        ibadah: ibadah,
+        zikirCount: int(d.zikirCount, 0, 100000, 0),
+        reflection: str(d.reflection, 2000),
+        tilawah: int(d.tilawah, 0, 5000, 0),
+        menu: menu
+      };
+    });
+    s.days = days;
+    s.customIbadah = arr(s.customIbadah, 50).map(function (it) {
+      it = obj(it);
+      return { id: str(it.id, 80), label: str(it.label, 80), icon: str(it.icon, 40) || "sparkle" };
+    }).filter(function (it) { return it.id && it.label; });
+    var manual = {};
+    Object.keys(obj(s.manualPrayer)).forEach(function (k) {
+      var t = obj(s.manualPrayer[k]);
+      var clean = {};
+      ["imsak", "subuh", "zuhur", "asar", "magrib", "isya"].forEach(function (p) {
+        if (/^\d{2}:\d{2}$/.test(t[p])) clean[p] = t[p];
+      });
+      if (Object.keys(clean).length) manual[str(k, 80)] = clean;
+    });
+    s.manualPrayer = manual;
+    var f = obj(s.finance);
+    var plans = obj(f.plans);
+    s.finance = {
+      dana: num(f.dana, 0, 1e12, 0),
+      thr: num(f.thr, 0, 1e12, 0),
+      targetSedekah: num(f.targetSedekah, 0, 1e12, 0),
+      plans: {
+        belanja: num(plans.belanja, 0, 1e12, 0),
+        mudik: num(plans.mudik, 0, 1e12, 0),
+        hadiah: num(plans.hadiah, 0, 1e12, 0),
+        sedekah: num(plans.sedekah, 0, 1e12, 0)
+      },
+      expenses: arr(f.expenses, 2000).map(function (e) {
+        e = obj(e);
+        return {
+          id: str(e.id, 80),
+          desc: str(e.desc, 200),
+          amount: num(e.amount, 0, 1e12, 0),
+          category: ["belanja", "mudik", "hadiah", "sedekah", "lainnya"].indexOf(e.category) >= 0 ? e.category : "lainnya",
+          day: int(e.day, 1, 30, 1)
+        };
+      })
+    };
+    var md = obj(s.mudik);
+    s.mudik = {
+      tujuan: str(md.tujuan, 120),
+      depart: /^\d{4}-\d{2}-\d{2}$/.test(md.depart) ? md.depart : "",
+      kembali: /^\d{4}-\d{2}-\d{2}$/.test(md.kembali) ? md.kembali : "",
+      transport: str(md.transport, 60) || "Mobil pribadi",
+      checklist: arr(md.checklist, 100).map(function (it) {
+        it = obj(it);
+        return { id: str(it.id, 80), label: str(it.label, 160), done: !!it.done };
+      }).filter(function (it) { return it.id && it.label; })
+    };
+    var sh = obj(s.shopping);
+    var checked = {};
+    Object.keys(obj(sh.checked)).forEach(function (k) { checked[str(k, 120)] = !!sh.checked[k]; });
+    var edits = {};
+    Object.keys(obj(sh.edits)).forEach(function (k) {
+      var e = obj(sh.edits[k]);
+      edits[str(k, 120)] = { name: str(e.name, 120), qty: num(e.qty, 0, 100000, 0), unit: str(e.unit, 30) || "buah" };
+    });
+    s.shopping = {
+      checked: checked,
+      manual: arr(sh.manual, 500).map(function (it) {
+        it = obj(it);
+        return {
+          id: str(it.id, 80), name: str(it.name, 120),
+          qty: num(it.qty, 0, 100000, 0), unit: str(it.unit, 30) || "buah", done: !!it.done
+        };
+      }).filter(function (it) { return it.id && it.name; }),
+      edits: edits,
+      removed: arr(sh.removed, 500).map(function (k) { return str(k, 120); })
+    };
+    return s;
+  }
+
   var state = load();
   function load() {
     try {
@@ -98,7 +227,7 @@
       parsed.finance.plans = Object.assign(base.finance.plans, parsed.finance.plans || {});
       parsed.mudik = Object.assign(base.mudik, parsed.mudik || {});
       parsed.shopping = Object.assign(base.shopping, parsed.shopping || {});
-      return Object.assign(base, parsed);
+      return sanitizeState(Object.assign(base, parsed));
     } catch (e) {
       return defaultState();
     }
