@@ -1,0 +1,13 @@
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Cadangan data pribadi pengguna (jangan ikut ter-commit)
+ramadan-planner-*.json
+*.local.json
+
+# Log & file sementara
+*.log
+.tmp/
