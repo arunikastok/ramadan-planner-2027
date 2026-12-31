@@ -101,7 +101,7 @@ body.dark .topnav button.active{color:var(--ink)}
   background:var(--surface);color:var(--ink-secondary);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .settings-btn:hover{color:var(--ink);background:var(--surface-sunken)}
 .bottomnav{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  position:sticky;left:0;right:0;bottom:0;z-index:40;display:flex;
   background:var(--surface);border-top:1px solid var(--hairline);
   padding-bottom:env(safe-area-inset-bottom);
 }
