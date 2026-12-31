@@ -1,29 +1,30 @@
 ---
 version: alpha
 name: Kampung Ramadan
-description: Sistem desain Ramadan Planner 2027 — hangat, tenang, dan taktil; hijau zamrud dalam di atas pasir hangat, aksen emas dipakai hemat, ilustrasi masjid dan lentera sebagai satu-satunya elemen dekoratif besar.
+description: Sistem desain Ramadan Planner 2027 — latar mint sangat pucat, kartu putih membulat berbayangan lembut, hijau teal dalam sebagai warna utama, aksen emas/amber, dan banner hero teal gelap berilustrasi masjid berkubah emas, lentera gantung, sabit, serta siluet palem.
 colors:
-  canvas: "#F6F1E7"
-  surface: "#FFFDF7"
+  canvas: "#EEF6F0"
+  surface: "#FFFFFF"
   surface-raised: "#FFFFFF"
-  surface-sunken: "#EFE7D6"
-  ink: "#1C2420"
-  ink-secondary: "#55615A"
-  ink-muted: "#7C877F"
-  primary: "#0B5D4E"
-  primary-deep: "#073F35"
-  primary-soft: "#DCEDE4"
-  accent: "#B97F24"
-  accent-soft: "#F3E3C2"
-  hairline: "#E2D9C6"
-  hairline-strong: "#CDBFA2"
+  surface-sunken: "#E2EFE5"
+  ink: "#14332A"
+  ink-secondary: "#4C665C"
+  ink-muted: "#7A9186"
+  primary: "#0E6B5C"
+  primary-deep: "#084C40"
+  primary-soft: "#D9EEE3"
+  accent: "#C98A1B"
+  accent-soft: "#FAEDD2"
+  accent-deep: "#8A5E0E"
+  hairline: "#DCE8DE"
+  hairline-strong: "#BFD3C4"
   danger: "#B3382E"
   success: "#1E7B4F"
-  night-canvas: "#101613"
-  night-surface: "#18201B"
-  night-ink: "#EDE8DA"
-  night-muted: "#9AA79D"
-  night-hairline: "#2A352E"
+  night-canvas: "#0C1F1A"
+  night-surface: "#122A23"
+  night-ink: "#EAF3EC"
+  night-muted: "#8FA89A"
+  night-hairline: "#214036"
 typography:
   display:
     fontFamily: Georgia, "Times New Roman", serif
@@ -65,8 +66,8 @@ typography:
 rounded:
   sm: 8px
   md: 12px
-  lg: 18px
-  xl: 24px
+  lg: 20px
+  xl: 28px
   pill: 999px
 spacing:
   xs: 4px
@@ -115,9 +116,14 @@ components:
     textColor: "{colors.ink-muted}"
   badge-accent:
     backgroundColor: "{colors.accent-soft}"
-    textColor: "{colors.accent}"
+    textColor: "{colors.accent-deep}"
     rounded: "{rounded.pill}"
     padding: 4px 10px
+  countdown-chip:
+    backgroundColor: "{colors.accent}"
+    textColor: "#2E2103"
+    rounded: "{rounded.pill}"
+    padding: 6px 12px
   divider:
     backgroundColor: "{colors.hairline}"
     height: 1px
@@ -148,71 +154,85 @@ components:
 
 ## Overview
 
-Ramadan Planner adalah alat ibadah harian, bukan halaman pemasaran. Desainnya
-harus terasa seperti buku catatan Ramadan yang bagus: hangat, tenang, jelas
-hierarkinya, dan selesai dibaca dalam hitungan detik. Satu elemen tanda tangan
-visual: adegan kampung Ramadan (masjid, lentera menyala, sabit) di hero dan
-modal Kampung 3D. Di luar itu, antarmuka menahan diri — tidak ada gradien
-ungu, tidak ada emoji sebagai ikon, tidak ada kartu statistik hiasan.
+Ramadan Planner adalah pendamping Ramadan harian yang terasa ringan dan
+akrab: latar mint sangat pucat, kartu putih membulat dengan bayangan lembut,
+hijau teal dalam, dan aksen emas/amber. Satu elemen tanda tangan visual:
+banner hero teal gelap berilustrasi masjid berkubah emas, lentera gantung,
+sabit, dan siluet palem, dengan chip countdown kapital kecil, pil status
+lentera, dan tombol "Kampung 3D". Di luar hero, antarmuka bersih dan
+bersahabat — ikon SVG garis kecil di judul kartu dan tombol, tanpa emoji
+sebagai ikon, tanpa gradien ungu, tanpa statistik hiasan.
 
-Register: produk. Setiap layar punya satu aksi utama yang jelas dan maksimal
-tiga aksi pendukung (aturan 1-ke-3). Hari Ramadan terpilih adalah kontrol
-global tunggal di bagian atas, bukan diulang di tiap kartu.
+Register: produk. Bahasa Indonesia santai ("kamu"). Hari Ramadan terpilih
+adalah kontrol global tunggal di bawah hero ("1 Ramadan — Senin, 8 Februari
+2027 · Rencana" dengan panah dan tombol "Pilih hari"), bukan diulang di
+tiap kartu.
 
 ## Colors
 
-Kanvas pasir hangat (`canvas`) menggantikan putih dingin dan mint pucat;
-permukaan kartu krem terang (`surface`) dengan garis rambut `hairline` 1px,
-bukan bayangan tebal. Hijau zamrud dalam (`primary`) adalah warna aksi dan
-status selesai. Emas (`accent`) hanya untuk lentera menyala, penanda Magrib,
-dan detail ilustrasi — tidak pernah untuk tombol besar atau teks panjang.
-Teks memakai tiga tingkat: `ink`, `ink-secondary`, `ink-muted`. Mode gelap
-adalah hijau-arang dalam (`night-*`), bukan hitam kebiruan generik, dengan
-aksen emas yang sama.
+Kanvas mint sangat pucat (`canvas`) dengan kartu putih bersih (`surface`)
+berbayangan lembut satu tingkat dan garis rambut kehijauan (`hairline`).
+Hijau teal dalam (`primary`, `primary-deep`) adalah warna utama: header,
+tombol, chip ibadah aktif, dan status selesai. Emas/amber (`accent`) untuk
+chip countdown, kubah dan lentera di ilustrasi, penanda Magrib, dan detail
+kecil. Teks memakai tiga tingkat kehijauan: `ink`, `ink-secondary`,
+`ink-muted`. Mode gelap adalah teal sangat gelap (`night-*`) dengan aksen
+emas yang sama.
 
 ## Typography
 
-Dua keluarga huruf saja: serif Georgia untuk judul besar dan angka hero
-(memberi rasa editorial dan hangat), sans sistem untuk antarmuka. Tanpa font
-eksternal agar aplikasi tetap ringan dan bisa dibuka offline. Semua angka
-uang, jam, dan statistik memakai `tabular-nums` supaya kolom rapi. Label
-memakai kalimat biasa (sentence case), tidak ada label kapital berjarak lebar
-di atas setiap judul. Panjang baris teks dibatasi ±65ch.
+Dua keluarga huruf saja: serif Georgia untuk judul hero dan angka besar,
+sans sistem untuk antarmuka, judul kartu, dan navigasi. Tanpa font eksternal
+agar aplikasi tetap ringan dan bisa dibuka offline. Semua angka uang, jam,
+dan statistik memakai `tabular-nums`. Label memakai kalimat biasa, kecuali
+chip countdown di hero yang kapital kecil berjarak huruf seperti penanda
+hari. Panjang baris teks dibatasi ±65ch.
 
 ## Layout
 
-Ritme spasi 8pt: 4/8/12/16/24/32/48. Kontainer maksimal 1120px. Di desktop,
-Beranda memakai kisi asimetris: kolom utama (jadwal + ibadah) lebih lebar
-dari kolom samping (tilawah + menu), bukan tiga kartu identik berjajar.
-Di mobile, semua menumpuk vertikal satu kolom dengan navigasi bawah berisi
-ikon SVG garis + label; target sentuh minimal 44px. Tidak ada scroll
-horizontal pada lebar 360px.
+Ritme spasi 8pt: 4/8/12/16/24/32/48. Kontainer terpusat maksimal 1180px.
+Header atas putih: logo sabit + "Ramadan Planner", tab Beranda / Ibadah /
+Menu / Keuangan / Mudik / Rekap, tombol kota, tombol Panduan (?), dan tombol
+Pengaturan (gear). Beranda desktop: hero lebar penuh, header hari terpilih,
+lalu baris tiga kartu (Jadwal salat | Ibadah harian | Tilawah) dan kartu
+Menu hari terpilih yang lebar di bawahnya. Di mobile, semua menumpuk vertikal
+satu kolom dengan navigasi bawah berisi ikon SVG garis + label; target
+sentuh minimal 44px; tidak ada scroll horizontal pada lebar 360px dan hero
+tidak terpotong ekstrem.
 
 ## Elevation & Depth
 
-Kedalaman dibuat dengan garis rambut dan perbedaan warna permukaan, bukan
-bayangan besar. Bayangan hanya satu tingkat lembut untuk kartu terangkat dan
-modal. Radius bersarang mengikuti rumus radius dalam = radius luar − padding.
+Kartu putih terangkat dari latar mint dengan bayangan lembut satu tingkat
+plus garis rambut tipis. Modal memakai bayangan yang lebih dalam. Radius
+bersarang mengikuti rumus radius dalam = radius luar − padding.
 
 ## Shapes
 
-Sudut membulat besar (18–24px) untuk kartu dan hero, pil penuh untuk tombol
-dan chip, 12px untuk input. Ikon adalah SVG garis 1.5px satu bobot (gaya
-Lucide) yang digambar inline; emoji tidak dipakai sebagai ikon fungsional.
-Centang ibadah berbentuk lingkaran yang terisi hijau dengan tanda centang
-putih, bukan kotak centang bawaan browser.
+Sudut membulat besar (20px kartu, 28px hero), pil penuh untuk tombol dan
+chip, 12px untuk input. Ikon adalah SVG garis 1.5px satu bobot yang
+digambar inline; emoji tidak dipakai sebagai ikon fungsional. Di Beranda,
+ibadah harian tampil sebagai chip toggle pil (aktif = hijau teal penuh);
+di tab Ibadah, daftar baris dengan lingkaran centang yang terisi hijau.
 
 ## Components
 
-- **Hero**: adegan SVG masjid berkubah emas, menara, lentera gantung, sabit,
-  dan bintang di atas hijau dalam; countdown dan status lentera sebagai pil
-  kecil di atas adegan, satu tombol utama "Kampung Ramadan".
-- **Jadwal salat**: garis waktu vertikal/horizontal enam waktu, Magrib
-  ditandai emas, waktu berikutnya ditegaskan; label "perkiraan" kecil.
-- **Ibadah harian**: daftar baris dengan lingkaran centang besar, nama amalan,
-  dan status; baris selesai meredup dengan centang hijau.
-- **Kartu statistik**: satu angka utama tabular besar, label kecil di bawahnya,
-  progress bar tipis; tidak ada metrik yang diulang di dua tempat.
+- **Header**: putih, logo sabit emas + nama, tab pil (aktif teal), tombol
+  kota berbentuk pil, ikon Panduan dan Pengaturan dalam lingkaran.
+- **Hero**: banner teal gelap, teks di kiri, adegan SVG masjid berkubah
+  emas + menara + lentera gantung + sabit + palem di kanan/bawah; chip
+  countdown emas kapital kecil, pil "x dari 8 lentera menyala", tombol
+  "Kampung 3D".
+- **Header hari**: "1 Ramadan — Senin, 8 Februari 2027 · Rencana", panah
+  prev/next dalam lingkaran putih, tombol "Pilih hari" membuka grid 1–30.
+- **Jadwal salat**: daftar enam waktu dalam kartu (nama kiri, jam tabular
+  kanan), Magrib ditegaskan emas, waktu berikutnya ditandai teal; label
+  "perkiraan" kecil.
+- **Ibadah harian (Beranda)**: penghitung x/8 dan delapan chip toggle pil
+  berikon yang bisa diklik langsung; chip aktif hijau teal.
+- **Tilawah**: donut persen besar di tengah kartu, halaman terbaca dari
+  target, saran halaman per hari.
+- **Menu hari terpilih**: kartu lebar, sahur/takjil/berbuka, tombol
+  "Ubah menu".
 - **Tombol**: keadaan lengkap — hover, focus-visible dengan cincin jelas,
   active mengecil ke skala 0.97, disabled meredup. Transisi 120–180ms
   ease-out, tidak pernah ease-in.
@@ -221,9 +241,10 @@ putih, bukan kotak centang bawaan browser.
 
 ## Do's and Don'ts
 
-- Lakukan: satu aksi utama per bagian; ikon SVG satu bobot; angka tabular;
-  spasi kelipatan 8; kontras teks minimal WCAG AA.
-- Jangan: emoji sebagai ikon; gradien ungu/indigo; tiga kartu identik
-  berjajar; statistik hiasan tanpa sumber; label kapital di semua judul;
-  bayangan tebal berlapis; animasi lambat di aksi yang sering dipakai;
-  mengulang kontrol hari/tanggal di dalam kartu.
+- Lakukan: latar mint pucat + kartu putih; satu aksi utama per kartu; ikon
+  SVG satu bobot; angka tabular; spasi kelipatan 8; kontras teks minimal
+  WCAG AA.
+- Jangan: emoji sebagai ikon; gradien ungu/indigo; statistik hiasan tanpa
+  sumber; bayangan tebal berlapis; animasi lambat di aksi yang sering
+  dipakai; mengulang kontrol hari/tanggal di dalam kartu; memakai nama,
+  logo, ilustrasi, atau teks merek lain.
