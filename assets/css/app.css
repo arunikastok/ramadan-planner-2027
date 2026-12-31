@@ -112,9 +112,12 @@ body.dark .bottomnav button.active{color:var(--accent)}
   .chip-btn{padding:7px 11px;max-width:32vw}
   .chip-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #guideBtn{display:none}
-  .hero-art{top:auto;height:190px}
-  .hero-inner{padding:24px 20px 170px}
-  .daybar-row{flex-wrap:wrap}
+  .hero{display:flex;flex-direction:column}
+  .hero-inner{order:1;padding:24px 20px 4px}
+  .hero-art{position:relative;inset:auto;order:2;width:100%;height:auto;aspect-ratio:1200/420;display:block}
+  .daybar-row{flex-wrap:wrap;gap:8px}
+  .daybar-row>div{flex:1 1 calc(100% - 112px)!important}
+  .daybar-row .btn{flex:1 1 100%;justify-content:center}
 }
 
 /* ---------- Judul halaman ---------- */
@@ -131,7 +134,7 @@ body.dark .page-head h2{color:var(--ink)}
 }
 .hero-art{position:absolute;inset:0;width:100%;height:100%}
 .hero-inner{position:relative;z-index:1;padding:36px 28px 156px;max-width:600px}
-.hero h1{font-family:var(--font-serif);font-size:clamp(1.9rem,4.6vw,2.6rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.hero h1{font-family:var(--font-serif);font-size:clamp(1.9rem,4.6vw,2.6rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .hero .hero-sub{color:#CDE6D8;margin-top:8px;max-width:52ch}
 .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(242,248,243,.35);
