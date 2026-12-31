@@ -279,7 +279,7 @@
     return '<div class="chips">' + ibadahItems().map(function (it) {
       var done = !!d.ibadah[it.id];
       return '<button type="button" class="ibadah-chip' + (done ? " done" : "") + '" data-action="toggle-ibadah" data-id="' + esc(it.id) +
-        '" aria-pressed="' + done + '">' + (it.icon || "✨") + " " + esc(it.label) +
+        '" aria-pressed="' + done + '">' + esc(it.icon || "✨") + " " + esc(it.label) +
         (done ? ' <span class="check" aria-hidden="true">✓</span>' : "") + "</button>";
     }).join("") + "</div>";
   }
@@ -356,7 +356,7 @@
     var k = khatamInfo();
     var toFitri = daysUntil(idulfitriDate());
     var customRows = state.customIbadah.map(function (it) {
-      return '<div class="row-item"><span class="grow">' + (it.icon || "✨") + " " + esc(it.label) +
+      return '<div class="row-item"><span class="grow">' + esc(it.icon || "✨") + " " + esc(it.label) +
         '</span><button type="button" class="del-btn" data-action="ibadah-delete" data-id="' + esc(it.id) +
         '" aria-label="Hapus item ' + esc(it.label) + '">×</button></div>';
     }).join("");
@@ -518,7 +518,7 @@
     var itemBars = ibadahItems().map(function (it) {
       var count = 0;
       for (var dd = 1; dd <= dur; dd++) if (dayData(dd).ibadah[it.id]) count++;
-      return '<div class="bar-row"><div class="bar-head"><span>' + (it.icon || "✨") + " " + esc(it.label) +
+      return '<div class="bar-row"><div class="bar-head"><span>' + esc(it.icon || "✨") + " " + esc(it.label) +
         "</span><span>" + count + " dari " + dur + ' hari</span></div><div class="progress"><div style="width:' +
         Math.round((count / dur) * 100) + '%"></div></div></div>';
     }).join("");

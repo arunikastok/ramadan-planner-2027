@@ -44,6 +44,14 @@ p{margin:.4em 0}
   .bottomnav{display:none}
   body{padding-bottom:0}
 }
+@media(max-width:560px){
+  .topbar{gap:8px;padding:8px 10px}
+  .brand{font-size:.95rem;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .brand-icon{width:26px;height:26px;flex:none}
+  .top-actions{gap:6px;flex:none}
+  .chip-btn{padding:7px 10px;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .icon-btn{width:36px;height:36px;flex:none}
+}
 
 /* Hero */
 .hero{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#083f36,#0b5e52 55%,#0e7a67);color:#eafaf3;padding:26px 22px 0;margin-bottom:16px}
