@@ -113,6 +113,74 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+
+  /* ---------- Ikon SVG garis 1.5px (digambar sendiri, gaya Lucide) ---------- */
+  var ICONS = {
+    home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/>',
+    mosque: '<path d="M12 2v1.5"/><path d="M12 3.5c3 2.6 5 4.8 5 7.5H7c0-2.7 2-4.9 5-7.5Z"/><path d="M4 21v-7h16v7"/><path d="M2.5 21h19"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/>',
+    utensils: '<path d="M7 3v6"/><path d="M4.5 3v3.5a2.5 2.5 0 0 0 5 0V3"/><path d="M7 9.5V21"/><ellipse cx="17" cy="7" rx="3" ry="4"/><path d="M17 11v10"/>',
+    wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="16.5" cy="15" r="1.1" fill="currentColor" stroke="none"/>',
+    car: '<path d="M4.5 15 6 9.6A2 2 0 0 1 7.9 8h8.2a2 2 0 0 1 1.9 1.6L19.5 15"/><path d="M3 15h18v4h-2.6"/><path d="M3 19h2.6"/><path d="M8.6 19h6.8"/><circle cx="7" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/>',
+    chart: '<path d="M3 20.5h18"/><path d="M6.5 20.5v-6"/><path d="M11 20.5V5"/><path d="M15.5 20.5v-9"/><path d="M20 20.5v-13"/>',
+    pin: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6V14"/><path d="M12 17.2h.01"/>',
+    settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',
+    sunrise: '<path d="M12 8.5V3"/><path d="M8.6 5.6 12 2.2l3.4 3.4"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M3 18h18"/><path d="M5.5 21.5h13"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/>',
+    "cloud-sun": '<circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.6M2.5 8h1.6M4.1 4.1l1.1 1.1M11.9 4.1l-1.1 1.1"/><path d="M7.5 20.5h10a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 13.4a3.7 3.7 0 0 0-.1 7.1Z"/>',
+    sunset: '<path d="M12 3v5.5"/><path d="M8.6 5.6 12 9l3.4-3.4"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M3 18h18"/><path d="M5.5 21.5h13"/>',
+    stars: '<path d="M17.5 15.5A7.5 7.5 0 1 1 8.5 6a6.2 6.2 0 0 0 9 9.5Z"/><path d="M17.5 3.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/>',
+    beads: '<circle cx="12" cy="11.5" r="7.5" stroke-dasharray="0.1 3.93" stroke-width="2.8"/><path d="M12 19v3"/>',
+    book: '<path d="M5 20.5V5a1.5 1.5 0 0 1 1.5-1.5H19v16H6.5A1.5 1.5 0 0 0 5 21Z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19"/>',
+    pen: '<path d="M14.5 4.5 19.5 9.5 8 21H3v-5Z"/><path d="M13 6l5 5"/>',
+    cart: '<path d="M3 4h2l2.3 11.2A1.8 1.8 0 0 0 9.1 16.5h8.6a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="9.5" cy="20.3" r="1.2"/><circle cx="17.5" cy="20.3" r="1.2"/>',
+    heart: '<path d="M12 20.5S4.7 16 3 11.4A5 5 0 0 1 12 7.6a5 5 0 0 1 9 3.8C19.3 16 12 20.5 12 20.5Z"/>',
+    suitcase: '<rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M3 13h18"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    lantern: '<path d="M9.5 3h5"/><path d="M12 3v2.5"/><path d="M9 5.5h6l1.2 3H7.8Z"/><path d="M8.6 8.5h6.8l1 10.5H7.6Z"/><path d="M12 8.5V19"/><path d="M10 21.5h4"/>',
+    village: '<path d="M3 20.5v-6.5L8 9.5l5 4.5v6.5"/><path d="M6 20.5v-4h4v4"/><path d="M13 20.5v-5.5l4-3.5 4 3.5v5.5"/><path d="M2.5 20.5h19"/>',
+    check: '<path d="M4.5 12.5 10 18 19.5 6.5"/>',
+    x: '<path d="M6 6l12 12M18 6 6 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    "rotate-left": '<path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.2L3.5 8.5"/><path d="M3.5 3.5v5h5"/>',
+    "rotate-right": '<path d="M20.5 12a8.5 8.5 0 1 1-2.8-6.2l2.8 2.7"/><path d="M20.5 3.5v5h-5"/>',
+    download: '<path d="M12 4v10.5"/><path d="M6.8 10.3 12 15.5l5.2-5.2"/><path d="M4 20h16"/>',
+    upload: '<path d="M12 14.5V4"/><path d="M6.8 8.7 12 3.5l5.2 5.2"/><path d="M4 20h16"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/>',
+    trash: '<path d="M4 7h16"/><path d="M9.5 7V4h5v3"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/>',
+    "chevron-left": '<path d="M14.5 5.5 8 12l6.5 6.5"/>',
+    "chevron-right": '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17"/><path d="M8 3v4M16 3v4"/>',
+    sparkle: '<path d="M11 3.5 12.8 9 18.5 10.8 12.8 12.6 11 18.5 9.2 12.6 3.5 10.8 9.2 9Z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/>',
+    message: '<path d="M21 14.5a2 2 0 0 1-2 2H8.5L4 20.5v-14A2 2 0 0 1 6 4.5h13a2 2 0 0 1 2 2Z"/>',
+    gift: '<rect x="4" y="10" width="16" height="10.5"/><path d="M12 10v10.5"/><path d="M3.5 6.5h17V10h-17Z"/><path d="M12 6.5a2.8 2.8 0 1 1 2.8-2.8c0 1.9-2.8 2.8-2.8 2.8Zm0 0a2.8 2.8 0 1 0-2.8-2.8c0 1.9 2.8 2.8 2.8 2.8Z"/>',
+    receipt: '<path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21Z"/><path d="M9.2 8h5.6"/><path d="M9.2 12h5.6"/>',
+    checklist: '<path d="M10 6h10.5"/><path d="M10 12h10.5"/><path d="M10 18h10.5"/><path d="m3.5 6 1.6 1.6L8 4.7"/><path d="m3.5 12 1.6 1.6L8 10.7"/><path d="m3.5 18 1.6 1.6L8 16.7"/>'
+  };
+  function icon(name, cls) {
+    return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (ICONS[name] || ICONS.sparkle) + "</svg>";
+  }
+  function ibadahIcon(it) {
+    if (it.icon && ICONS[it.icon]) return icon(it.icon);
+    if (it.icon) return '<span class="custom-icon" aria-hidden="true">' + esc(it.icon) + "</span>";
+    return icon("sparkle");
+  }
+  function pageHead(title, sub) {
+    return '<div class="page-head"><h2>' + title + "</h2>" + (sub ? "<p>" + sub + "</p>" : "") + "</div>";
+  }
+  function emptyState(ic, text, actionHtml) {
+    return '<div class="empty-state"><div class="empty-art">' + icon(ic) + "</div><p>" + text + "</p>" +
+      (actionHtml ? '<div class="btn-row">' + actionHtml + "</div>" : "") + "</div>";
+  }
+  function cardHead(title, meta) {
+    return '<div class="card-head"><h3>' + title + "</h3>" +
+      (meta ? '<span class="head-meta">' + meta + "</span>" : "") + "</div>";
+  }
+
   function uid(prefix) { return prefix + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function rupiah(n) {
     return "Rp" + Math.round(Number(n) || 0).toLocaleString("id-ID");
@@ -166,7 +234,8 @@
     var root = document.getElementById("toastRoot");
     var el = document.createElement("div");
     el.className = "toast";
-    el.textContent = msg;
+    el.innerHTML = icon("check") + "<span></span>";
+    el.lastChild.textContent = msg;
     root.appendChild(el);
     setTimeout(function () { el.remove(); }, 2600);
   }
@@ -244,16 +313,28 @@
   function prayerCard(day) {
     var p = prayerFor(day);
     var city = cityObj();
-    var cells = PRAYER_KEYS.map(function (pk) {
-      return '<div class="prayer-cell' + (pk[0] === "magrib" ? " highlight" : "") + '">' +
-        '<div class="pname">' + pk[1] + '</div><div class="ptime">' + esc(p.times[pk[0]]) + "</div></div>";
+    var now = new Date();
+    var isToday = toISO(dayDate(day)) === toISO(now);
+    var nowHM = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    var nextKey = null;
+    if (isToday) {
+      for (var i = 0; i < PRAYER_KEYS.length; i++) {
+        if (p.times[PRAYER_KEYS[i][0]] > nowHM) { nextKey = PRAYER_KEYS[i][0]; break; }
+      }
+    }
+    var stops = PRAYER_KEYS.map(function (pk) {
+      var cls = pk[0] === "magrib" ? " highlight" : (pk[0] === nextKey ? " next" : "");
+      return '<div class="prayer-stop' + cls + '"><div class="pdot"></div>' +
+        '<div class="pname">' + pk[1] + '</div><div class="ptime">' + esc(p.times[pk[0]]) + "</div>" +
+        (pk[0] === nextKey ? '<div class="pnext">Berikutnya</div>' : "") + "</div>";
     }).join("");
-    return '<div class="card"><h3>🕌 Jadwal imsak &amp; salat ' +
-      (p.manual ? '<span class="badge">Manual</span>' : '<span class="badge">Perkiraan</span>') + "</h3>" +
-      '<p class="muted small">' + esc(city.name) + " (" + city.tzLabel + ") · " + fmtDate(dayDate(day)) +
-      ". Jadwal perkiraan dari posisi matahari — ikuti jadwal masjid setempat / jadwal resmi.</p>" +
-      '<div class="prayer-grid">' + cells + "</div>" +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="prayer-manual">Atur jadwal manual</button></div></div>';
+    return '<section class="card">' + cardHead("Jadwal imsak &amp; salat",
+      (p.manual ? '<span class="badge quiet">Manual</span>' : '<span class="badge">Perkiraan</span>')) +
+      '<p class="prayer-meta">' + esc(city.name) + " (" + city.tzLabel + ") · " + fmtDate(dayDate(day)) + "</p>" +
+      '<div class="prayer-line">' + stops + "</div>" +
+      '<p class="caption" style="margin-top:16px">Perkiraan dari posisi matahari — ikuti jadwal masjid setempat atau jadwal resmi.</p>' +
+      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="prayer-manual">' +
+      icon("clock") + "Atur jadwal manual</button></div></section>";
   }
 
   /* ---------- Komponen bersama ---------- */
@@ -262,51 +343,104 @@
     var dur = state.settings.duration;
     var cells = "";
     for (var d = 1; d <= dur; d++) {
-      cells += '<button type="button" class="daycell' + (d === day ? " active" : "") + '" data-action="select-day" data-day="' + d + '" aria-label="Pilih ' + d + ' Ramadan">' +
+      cells += '<button type="button" class="daycell' + (d === day ? " active" : "") + '" data-action="select-day" data-day="' + d + '" aria-label="Pilih ' + d + ' Ramadan" aria-current="' + (d === day) + '">' +
         (dayHasRecord(d) ? '<span class="dot" aria-hidden="true"></span>' : "") + d +
         "<small>" + fmtDateShort(dayDate(d)) + "</small></button>";
     }
-    return '<div class="card"><div class="daybar">' +
-      '<button type="button" class="arrow-btn" data-action="day-prev" aria-label="Hari sebelumnya" ' + (day <= 1 ? "disabled" : "") + ">‹</button>" +
-      '<div class="grow" style="flex:1"><div class="day-title">' + day + " Ramadan</div>" +
-      '<div class="muted small">' + fmtDate(dayDate(day)) + "</div></div>" +
-      '<button type="button" class="arrow-btn" data-action="day-next" aria-label="Hari berikutnya" ' + (day >= dur ? "disabled" : "") + ">›</button>" +
-      '<button type="button" class="btn secondary small" data-action="toggle-daygrid" aria-expanded="' + !!state.showDayGrid + '">Pilih hari</button>' +
+    return '<div class="daybar"><div class="daybar-row">' +
+      '<button type="button" class="arrow-btn" data-action="day-prev" aria-label="Hari sebelumnya" ' + (day <= 1 ? "disabled" : "") + ">" + icon("chevron-left") + "</button>" +
+      '<div style="flex:1;min-width:0"><div class="day-title">' + day + " Ramadan</div>" +
+      '<div class="day-date">' + fmtDate(dayDate(day)) + "</div></div>" +
+      '<button type="button" class="arrow-btn" data-action="day-next" aria-label="Hari berikutnya" ' + (day >= dur ? "disabled" : "") + ">" + icon("chevron-right") + "</button>" +
+      '<button type="button" class="btn secondary small" data-action="toggle-daygrid" aria-expanded="' + !!state.showDayGrid + '">' +
+      icon("calendar") + "Pilih hari</button>" +
       "</div>" + (state.showDayGrid ? '<div class="daygrid">' + cells + "</div>" : "") + "</div>";
   }
-  function ibadahChips(day) {
+  function ibadahList(day) {
     var d = dayData(day);
-    return '<div class="chips">' + ibadahItems().map(function (it) {
+    return '<div class="ibadah-list">' + ibadahItems().map(function (it) {
       var done = !!d.ibadah[it.id];
-      return '<button type="button" class="ibadah-chip' + (done ? " done" : "") + '" data-action="toggle-ibadah" data-id="' + esc(it.id) +
-        '" aria-pressed="' + done + '">' + esc(it.icon || "✨") + " " + esc(it.label) +
-        (done ? ' <span class="check" aria-hidden="true">✓</span>' : "") + "</button>";
+      return '<button type="button" class="ibadah-row' + (done ? " done" : "") + '" data-action="toggle-ibadah" data-id="' + esc(it.id) +
+        '" aria-pressed="' + done + '"><span class="check-circle">' + icon("check") + "</span>" +
+        '<span class="ib-icon">' + ibadahIcon(it) + "</span>" +
+        '<span class="ib-label">' + esc(it.label) + "</span>" +
+        (done ? '<span class="ib-state">Selesai</span>' : "") + "</button>";
     }).join("") + "</div>";
   }
   function donut(percent) {
     var r = 42, c = 2 * Math.PI * r;
     var filled = (Math.min(100, percent) / 100) * c;
     return '<svg class="donut" viewBox="0 0 104 104" role="img" aria-label="Progres tilawah ' + percent + ' persen">' +
-      '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--primary-soft)" stroke-width="12"/>' +
-      '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--gold)" stroke-width="12" stroke-linecap="round" ' +
+      '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--surface-sunken)" stroke-width="11"/>' +
+      '<circle cx="52" cy="52" r="' + r + '" fill="none" stroke="var(--primary)" stroke-width="11" stroke-linecap="round" ' +
       'stroke-dasharray="' + filled + " " + c + '" transform="rotate(-90 52 52)"/>' +
       '<text x="52" y="58" text-anchor="middle" font-size="20">' + percent + "%</text></svg>";
   }
   function heroArt() {
-    // Ilustrasi prosedural buatan sendiri: siluet masjid, kubah, menara, lentera, sabit.
-    return '<svg class="hero-art" viewBox="0 0 900 170" aria-hidden="true" preserveAspectRatio="xMidYMax slice">' +
-      '<circle cx="790" cy="42" r="24" fill="#f6d47c"/><circle cx="780" cy="36" r="21" fill="#0a4a3f"/>' +
-      '<g fill="#f6d47c"><circle cx="90" cy="30" r="2.4"/><circle cx="200" cy="18" r="2"/><circle cx="330" cy="34" r="2.4"/><circle cx="520" cy="20" r="2"/><circle cx="640" cy="40" r="2.4"/><circle cx="430" cy="14" r="1.8"/></g>' +
-      '<g stroke="#e9b44c" stroke-width="2"><line x1="150" y1="0" x2="150" y2="46"/><line x1="700" y1="0" x2="700" y2="52"/></g>' +
-      '<g><rect x="140" y="46" width="20" height="28" rx="7" fill="#e9b44c"/><rect x="690" y="52" width="20" height="28" rx="7" fill="#e9b44c"/></g>' +
-      '<g fill="#062e27">' +
-      '<rect x="330" y="108" width="240" height="62"/><path d="M450 42c38 30 52 46 52 66H398c0-20 14-36 52-66Z"/>' +
-      '<rect x="446" y="22" width="8" height="26"/><circle cx="450" cy="18" r="7" fill="#e9b44c"/>' +
-      '<rect x="268" y="62" width="26" height="108"/><path d="M281 30l18 34H263Z"/><rect x="606" y="62" width="26" height="108"/><path d="M619 30l18 34h-36Z"/>' +
-      '<rect x="150" y="128" width="130" height="42"/><path d="M140 130l75-30 75 30Z"/>' +
-      '<rect x="620" y="128" width="130" height="42"/><path d="M610 130l75-30 75 30Z"/>' +
-      '<rect x="0" y="164" width="900" height="6"/></g>' +
-      '<g fill="#ffd98a"><rect x="430" y="128" width="14" height="24" rx="7"/><rect x="458" y="128" width="14" height="24" rx="7"/><rect x="200" y="140" width="12" height="18" rx="6"/><rect x="680" y="140" width="12" height="18" rx="6"/><rect x="275" y="86" width="12" height="18" rx="6"/><rect x="613" y="86" width="12" height="18" rx="6"/></g>' +
+    // Adegan prosedural buatan sendiri: langit hijau dalam, bintang, sabit emas,
+    // lengkung arch, lentera gantung berkedip, masjid berkubah, rumah, palem.
+    var stars = "";
+    var starPos = [[70,52],[150,30],[235,66],[330,38],[430,58],[520,30],[615,52],[705,34],[800,60],[905,36],[1010,58],[1105,40],[1150,86],[60,120],[300,110],[960,112],[540,96],[180,140],[1080,150]];
+    starPos.forEach(function (pt, i) {
+      stars += '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="' + (i % 4 === 0 ? 2.2 : 1.4) + '" fill="#F3E3C2" opacity="' + (0.45 + (i % 3) * 0.2) + '"/>';
+    });
+    function lantern(x, len, cls) {
+      var y = len;
+      return '<g><line x1="' + x + '" y1="0" x2="' + x + '" y2="' + y + '" stroke="#C9A24B" stroke-width="1.6"/>' +
+        '<ellipse class="lantern-glow ' + cls + '" cx="' + x + '" cy="' + (y + 30) + '" rx="30" ry="34" fill="#E9C46A" opacity="0.28"/>' +
+        '<path d="M' + (x - 9) + " " + y + "h18l3 9h-24Z\" fill=\"#B97F24\"/>" +
+        '<path d="M' + (x - 11) + " " + (y + 9) + "h22l3.5 34h-29Z\" fill=\"#F2C94C\"/>" +
+        '<path d="M' + x + " " + (y + 9) + "v34M" + (x - 7) + " " + (y + 9) + "l2 34M" + (x + 7) + " " + (y + 9) + 'l-2 34" stroke="#B97F24" stroke-width="1.6" fill="none"/>' +
+        '<path d="M' + (x - 8) + " " + (y + 43) + "h16l-3 8h-10Z\" fill=\"#B97F24\"/></g>";
+    }
+    function house(x, w, h, roof) {
+      var base = 420;
+      return '<g><rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" fill="#04231D"/>' +
+        '<path d="M' + (x - 10) + " " + (base - h) + " L" + (x + w / 2) + " " + (base - h - roof) + " L" + (x + w + 10) + " " + (base - h) + 'Z" fill="#03201A"/>' +
+        '<rect x="' + (x + w / 2 - 9) + '" y="' + (base - h + 22) + '" width="18" height="26" rx="9" fill="#FFD98A" opacity="0.92"/></g>';
+    }
+    function palm(x, flip) {
+      var d = flip ? -1 : 1;
+      return '<g stroke="#04231D" fill="none" stroke-width="7" stroke-linecap="round">' +
+        '<path d="M' + x + ' 420 C ' + (x + 6 * d) + ' 370, ' + (x + 16 * d) + ' 336, ' + (x + 30 * d) + ' 312"/>' +
+        '<g stroke-width="6">' +
+        '<path d="M' + (x + 30 * d) + ' 312 C ' + (x + 2 * d) + ' 288, ' + (x - 34 * d) + ' 288, ' + (x - 58 * d) + ' 306"/>' +
+        '<path d="M' + (x + 30 * d) + ' 312 C ' + (x + 34 * d) + ' 282, ' + (x + 62 * d) + ' 272, ' + (x + 88 * d) + ' 282"/>' +
+        '<path d="M' + (x + 30 * d) + ' 312 C ' + (x + 52 * d) + ' 292, ' + (x + 84 * d) + ' 296, ' + (x + 102 * d) + ' 316"/>' +
+        '<path d="M' + (x + 30 * d) + ' 312 C ' + (x + 10 * d) + ' 284, ' + (x - 16 * d) + ' 276, ' + (x - 40 * d) + ' 282"/>' +
+        "</g></g>";
+    }
+    return '<svg class="hero-art" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMax slice">' +
+      '<defs><linearGradient id="heroSky" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#052E26" stop-opacity="0"/><stop offset="1" stop-color="#04231D" stop-opacity="0.55"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="1200" height="420" fill="url(#heroSky)"/>' + stars +
+      // lengkung arch dekoratif
+      '<path d="M90 420V230a150 150 0 0 1 300 0v190" fill="none" stroke="#E9C46A" stroke-width="1.6" opacity="0.22"/>' +
+      '<path d="M810 420V230a150 150 0 0 1 300 0v190" fill="none" stroke="#E9C46A" stroke-width="1.6" opacity="0.22"/>' +
+      // sabit emas
+      '<g><circle cx="1064" cy="74" r="30" fill="#E9C46A"/><circle cx="1051" cy="65" r="26" fill="#073F35"/>' +
+      '<path d="M1108 44l2.6 6.8 6.8 2.6-6.8 2.6-2.6 6.8-2.6-6.8-6.8-2.6 6.8-2.6Z" fill="#F3E3C2"/></g>' +
+      lantern(150, 58, "") + lantern(1058, 92, "d1") + lantern(1136, 44, "d2") +
+      // masjid tengah
+      '<g>' +
+      '<rect x="438" y="318" width="324" height="102" fill="#04231D"/>' +
+      '<path d="M600 196c58 44 82 72 82 104H518c0-32 24-60 82-104Z" fill="#C9973F"/>' +
+      '<path d="M600 196c58 44 82 72 82 104h-30c0-34-18-66-52-104Z" fill="#B97F24" opacity="0.55"/>' +
+      '<rect x="596" y="164" width="8" height="36" fill="#C9973F"/>' +
+      '<circle cx="600" cy="154" r="11" fill="#E9C46A"/><circle cx="594" cy="149" r="9.5" fill="#073F35"/>' +
+      '<rect x="392" y="248" width="34" height="172" fill="#04231D"/>' +
+      '<path d="M409 196l24 54h-48Z" fill="#0B5D4E"/><rect x="406" y="178" width="6" height="22" fill="#C9973F"/><circle cx="409" cy="172" r="6" fill="#E9C46A"/>' +
+      '<rect x="774" y="248" width="34" height="172" fill="#04231D"/>' +
+      '<path d="M791 196l24 54h-48Z" fill="#0B5D4E"/><rect x="788" y="178" width="6" height="22" fill="#C9973F"/><circle cx="791" cy="172" r="6" fill="#E9C46A"/>' +
+      '<g fill="#FFD98A"><rect x="500" y="348" width="22" height="40" rx="11"/><rect x="556" y="348" width="22" height="40" rx="11"/>' +
+      '<rect x="622" y="348" width="22" height="40" rx="11"/><rect x="678" y="348" width="22" height="40" rx="11"/>' +
+      '<rect x="401" y="282" width="16" height="28" rx="8"/><rect x="783" y="282" width="16" height="28" rx="8"/></g>' +
+      '<path d="M578 420v-52a22 22 0 0 1 44 0v52Z" fill="#03201A"/>' +
+      "</g>" +
+      house(96, 128, 84, 44) + house(248, 104, 64, 36) + house(848, 104, 64, 36) + house(976, 128, 84, 44) +
+      palm(52, false) + palm(1148, true) +
+      '<rect x="0" y="414" width="1200" height="6" fill="#03201A"/>' +
       "</svg>";
   }
 
@@ -321,31 +455,35 @@
     var name = state.settings.name ? ", " + esc(state.settings.name) : "";
     var countdown = toRamadan > 0
       ? toRamadan + " hari menuju Ramadan"
-      : (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Selamat Idulfitri! 🎉");
+      : (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Selamat Idulfitri");
     var menuRows = SLOTS.map(function (s) {
-      return '<div class="menu-slot"><span class="slot-name">' + s[1] + "</span><br>" +
-        esc(resolveMenu(menuFor(day, s[0]), s[0]).name) + "</div>";
+      return '<div class="menu-slot"><span class="slot-name">' + s[1] + "</span>" +
+        '<span class="slot-dish">' + esc(resolveMenu(menuFor(day, s[0]), s[0]).name) + "</span></div>";
     }).join("");
-    return '<section class="hero"><h1>Assalamu’alaikum' + name + " 🌙</h1>" +
-      "<p>Pendamping Ramadan kamu: ibadah, tilawah, menu, keuangan, sedekah, sampai mudik — semua dalam satu tempat, tanpa login.</p>" +
-      '<div class="hero-chips"><span class="pill gold">⏳ ' + countdown + "</span>" +
-      '<span class="pill">🏮 ' + done + " dari " + total + " lentera menyala</span>" +
-      '<button type="button" class="btn-gold" data-action="open-kampung">🏘️ Kampung Ramadan</button></div>' +
-      heroArt() + "</section>" +
+    return '<section class="hero">' + heroArt() +
+      '<div class="hero-inner"><h1>Assalamu’alaikum' + name + "</h1>" +
+      '<p class="hero-sub">Pendamping Ramadan kamu: ibadah, tilawah, menu, keuangan, sedekah, sampai mudik — satu tempat, tanpa login.</p>' +
+      '<div class="hero-pills"><span class="pill">' + icon("clock") + countdown + "</span>" +
+      '<span class="pill">' + icon("lantern") + done + " dari " + total + " lentera menyala</span></div>" +
+      '<button type="button" class="btn-hero" data-action="open-kampung">' + icon("village") + "Kampung Ramadan</button>" +
+      "</div></section>" +
       dayBar() +
-      '<div class="grid cols3">' + prayerCard(day) +
-      '<div class="card"><h3>✅ Ibadah harian <span class="muted">(' + done + "/" + total + ")</span></h3>" +
-      ibadahChips(day) +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="nav" data-view="ibadah">Buka tab Ibadah</button></div></div>' +
-      '<div class="card"><h3>📖 Tilawah &amp; khatam</h3><div class="donut-wrap">' + donut(k.percent) +
-      "<div><div class=\"stat-num\">" + k.read + " <span class=\"muted\" style=\"font-size:1rem\">/ " + k.target + " halaman</span></div>" +
+      '<div class="grid home-grid"><div>' + prayerCard(day) +
+      '<section class="card">' + cardHead("Ibadah harian", done + " dari " + total + " selesai") +
+      '<div class="progress"><div style="width:' + Math.round((done / total) * 100) + '%"></div></div>' +
+      ibadahList(day) +
+      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="nav" data-view="ibadah">Buka tab Ibadah</button></div></section>' +
+      "</div><div>" +
+      '<section class="card">' + cardHead("Tilawah &amp; khatam") +
+      '<div class="donut-wrap">' + donut(k.percent) +
+      '<div><div class="stat-num">' + k.read + ' <span class="stat-unit">/ ' + k.target + " halaman</span></div>" +
       '<p class="muted small">Saran hari ini: <strong>' + k.perDay + " halaman</strong> agar khatam tepat waktu.</p></div></div>" +
-      '<div class="btn-row"><button type="button" class="btn small" data-action="tilawah-input">Catat bacaan hari ini</button>' +
-      '<button type="button" class="btn secondary small" data-action="open-settings">Atur target</button></div></div>' +
-      "</div>" +
-      '<div class="card"><h3>🍱 Menu ' + day + " Ramadan</h3>" + menuRows +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="menu-edit" data-day="' + day + '">Ubah menu</button>' +
-      '<button type="button" class="btn secondary small" data-action="nav" data-view="menu">Lihat sepekan &amp; belanja</button></div></div>';
+      '<div class="btn-row"><button type="button" class="btn small" data-action="tilawah-input">' + icon("book") + "Catat bacaan hari ini</button>" +
+      '<button type="button" class="btn secondary small" data-action="open-settings">Atur target</button></div></section>' +
+      '<section class="card">' + cardHead("Menu " + day + " Ramadan", fmtDateShort(dayDate(day))) + menuRows +
+      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="menu-edit" data-day="' + day + '">' + icon("pen") + "Ubah menu</button>" +
+      '<button type="button" class="btn secondary small" data-action="nav" data-view="menu">Sepekan &amp; belanja</button></div></section>' +
+      "</div></div>";
   }
 
   function viewIbadah() {
@@ -356,83 +494,93 @@
     var k = khatamInfo();
     var toFitri = daysUntil(idulfitriDate());
     var customRows = state.customIbadah.map(function (it) {
-      return '<div class="row-item"><span class="grow">' + esc(it.icon || "✨") + " " + esc(it.label) +
+      return '<div class="row-item"><span class="ib-icon" style="color:var(--ink-muted);display:inline-flex">' + ibadahIcon(it) + '</span><span class="grow">' + esc(it.label) +
         '</span><button type="button" class="del-btn" data-action="ibadah-delete" data-id="' + esc(it.id) +
-        '" aria-label="Hapus item ' + esc(it.label) + '">×</button></div>';
+        '" aria-label="Hapus item ' + esc(it.label) + '">' + icon("trash") + "</button></div>";
     }).join("");
-    return "<h2>🕌 Ibadah</h2>" +
-      '<p class="muted">⏳ ' + (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Idulfitri telah tiba") +
-      " · Perkiraan Idulfitri " + fmtDate(idulfitriDate()) + " (menunggu isbat).</p>" +
+    return pageHead("Ibadah",
+      (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Idulfitri telah tiba") +
+      " · perkiraan Idulfitri " + fmtDate(idulfitriDate()) + " (menunggu isbat).") +
       dayBar() +
-      '<div class="grid cols2"><div class="card"><h3>✅ Ibadah ' + day + " Ramadan (" + done + "/" + total + ")</h3>" +
+      '<div class="grid split-grid"><div><section class="card">' +
+      cardHead("Amalan " + day + " Ramadan", done + " dari " + total + " selesai") +
       '<div class="progress"><div style="width:' + Math.round((done / total) * 100) + '%"></div></div>' +
-      ibadahChips(day) +
-      '<div class="zikir-box"><div><strong>📿 Penghitung zikir</strong><div class="muted small">Ketuk + setiap selesai satu hitungan.</div></div>' +
-      '<button type="button" class="counter-btn minus" data-action="zikir-minus" aria-label="Kurangi hitungan zikir">−</button>' +
+      ibadahList(day) +
+      '<div class="zikir-box"><div class="zikir-info"><strong>' + icon("beads") + "Penghitung zikir</strong>" +
+      '<div class="muted small">Ketuk tombol tambah setiap selesai satu hitungan.</div></div>' +
+      '<button type="button" class="counter-btn minus" data-action="zikir-minus" aria-label="Kurangi hitungan zikir">' + icon("minus", "lg") + "</button>" +
       '<div class="zikir-count" aria-live="polite">' + (d.zikirCount || 0) + "</div>" +
-      '<button type="button" class="counter-btn" data-action="zikir-plus" aria-label="Tambah hitungan zikir">+</button>' +
+      '<button type="button" class="counter-btn" data-action="zikir-plus" aria-label="Tambah hitungan zikir">' + icon("plus", "lg") + "</button>" +
       '<button type="button" class="btn secondary small" data-action="zikir-reset">Ulangi</button></div>' +
-      "<h3 style=\"margin-top:18px\">Item ibadah tambahan</h3>" +
-      (customRows || '<p class="muted small">Belum ada item tambahan. Tambahkan amalanmu sendiri, misalnya Duha, Witir, atau sedekah subuh.</p>') +
+      '<h3 style="font-size:1rem;font-weight:650;margin:24px 0 4px">Amalan tambahan</h3>' +
+      (customRows || '<p class="muted small">Belum ada amalan tambahan. Tambahkan amalanmu sendiri, misalnya Duha, Witir, atau sedekah subuh.</p>') +
       '<form data-form="ibadah-add"><label for="newIbadah">Nama amalan baru</label>' +
-      '<div style="display:flex;gap:8px"><input id="newIbadah" name="label" maxlength="40" placeholder="cth. Salat Duha" required>' +
-      '<button type="submit" class="btn small" style="flex:none">Tambah</button></div></form></div>' +
-      '<div><div class="card"><h3>📖 Tilawah &amp; target khatam</h3><div class="donut-wrap">' + donut(k.percent) +
-      "<div><div class=\"stat-num\">" + k.read + " <span class=\"muted\" style=\"font-size:1rem\">/ " + k.target + " halaman</span></div>" +
+      '<div class="inline-form"><input id="newIbadah" name="label" maxlength="40" placeholder="cth. Salat Duha" required>' +
+      '<button type="submit" class="btn small">' + icon("plus") + "Tambah</button></div></form></section>" +
+      prayerCard(day) + "</div><div>" +
+      '<section class="card">' + cardHead("Tilawah &amp; target khatam") +
+      '<div class="donut-wrap">' + donut(k.percent) +
+      '<div><div class="stat-num">' + k.read + ' <span class="stat-unit">/ ' + k.target + " halaman</span></div>" +
       '<p class="muted small">Sisa ' + k.remaining + " halaman · saran <strong>" + k.perDay + " halaman/hari</strong> mulai hari terpilih.</p>" +
       '<p class="muted small">Hari ini tercatat: <strong>' + (d.tilawah || 0) + " halaman</strong></p></div></div>" +
-      '<div class="btn-row"><button type="button" class="btn small" data-action="tilawah-input">Catat bacaan hari ini</button>' +
-      '<button type="button" class="btn secondary small" data-action="open-settings">Atur target halaman</button></div></div>' +
-      '<div class="card"><h3>💭 Refleksi hari ini</h3>' +
-      (d.reflection ? "<p>" + esc(d.reflection).replace(/\n/g, "<br>") + "</p>" : '<p class="muted">Belum ada catatan. Tulis satu hal yang kamu syukuri atau pelajari hari ini.</p>') +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="reflection-edit">' +
-      (d.reflection ? "Ubah refleksi" : "Tulis refleksi") + "</button></div></div></div></div>" +
-      prayerCard(day);
+      '<div class="btn-row"><button type="button" class="btn small" data-action="tilawah-input">' + icon("book") + "Catat bacaan hari ini</button>" +
+      '<button type="button" class="btn secondary small" data-action="open-settings">Atur target halaman</button></div></section>' +
+      '<section class="card">' + cardHead("Refleksi hari ini") +
+      (d.reflection
+        ? "<p>" + esc(d.reflection).replace(/\n/g, "<br>") + "</p>" +
+          '<div class="btn-row"><button type="button" class="btn secondary small" data-action="reflection-edit">' + icon("pen") + "Ubah refleksi</button></div>"
+        : emptyState("message", "Belum ada catatan. Tulis satu hal yang kamu syukuri atau pelajari hari ini.",
+            '<button type="button" class="btn small" data-action="reflection-edit">' + icon("pen") + "Tulis refleksi</button>")) +
+      "</section></div></div>";
   }
 
   function viewMenu() {
     var week = Math.min(state.week, weekCount());
     var days = weekDays(week);
     var cards = days.map(function (day) {
-      var rows = SLOTS.map(function (s) {
-        return '<div class="menu-slot"><span class="slot-name">' + s[1] + "</span><br>" +
-          esc(resolveMenu(menuFor(day, s[0]), s[0]).name) + "</div>";
+      var rows = SLOTS.map(function (sl) {
+        return '<div class="menu-slot"><span class="slot-name">' + sl[1] + "</span>" +
+          '<span class="slot-dish">' + esc(resolveMenu(menuFor(day, sl[0]), sl[0]).name) + "</span></div>";
       }).join("");
       return '<button type="button" class="card menu-day' + (day === state.selectedDay ? " selected" : "") +
-        '" data-action="menu-edit" data-day="' + day + '"><h3>' + day + " Ramadan</h3>" +
-        '<p class="muted small">' + fmtDate(dayDate(day)) + "</p>" + rows +
-        '<span class="link-btn">Ubah menu</span></button>';
+        '" data-action="menu-edit" data-day="' + day + '" aria-label="Ubah menu ' + day + ' Ramadan">' +
+        '<span class="menu-day-head"><h3>' + day + " Ramadan</h3>" +
+        '<span class="caption">' + fmtDateShort(dayDate(day)) + (day === state.selectedDay ? " · terpilih" : "") + "</span></span>" +
+        rows + '<span class="menu-edit-hint">' + icon("pen") + "Ubah menu</span></button>";
     }).join("");
     var auto = shoppingAutoItems(week);
     var autoRows = auto.map(function (it) {
       var checked = !!state.shopping.checked[it.key];
       return '<div class="row-item"><input type="checkbox" data-change="shop-check" data-key="' + esc(it.key) + '"' +
         (checked ? " checked" : "") + ' aria-label="Tandai ' + esc(it.name) + ' sudah dibeli">' +
-        '<span class="grow' + (checked ? " strike" : "") + '">' + esc(it.name) + (it.edited ? ' <span class="badge">diubah</span>' : "") + "</span>" +
-        "<strong>" + fmtQty(it.qty) + " " + esc(it.unit) + "</strong>" +
-        '<button type="button" class="edit-btn" data-action="shop-edit-auto" data-key="' + esc(it.key) + '" aria-label="Ubah ' + esc(it.name) + '">✏️</button>' +
-        '<button type="button" class="del-btn" data-action="shop-remove-auto" data-key="' + esc(it.key) + '" aria-label="Hapus ' + esc(it.name) + ' dari daftar">×</button></div>';
+        '<span class="grow' + (checked ? " strike" : "") + '">' + esc(it.name) + (it.edited ? ' <span class="badge quiet">diubah</span>' : "") + "</span>" +
+        '<span class="row-qty">' + fmtQty(it.qty) + " " + esc(it.unit) + "</span>" +
+        '<button type="button" class="edit-btn" data-action="shop-edit-auto" data-key="' + esc(it.key) + '" aria-label="Ubah ' + esc(it.name) + '">' + icon("pen") + "</button>" +
+        '<button type="button" class="del-btn" data-action="shop-remove-auto" data-key="' + esc(it.key) + '" aria-label="Hapus ' + esc(it.name) + ' dari daftar">' + icon("trash") + "</button></div>";
     }).join("");
     var manualRows = state.shopping.manual.map(function (it) {
       return '<div class="row-item"><input type="checkbox" data-change="shop-manual-check" data-id="' + esc(it.id) + '"' +
         (it.done ? " checked" : "") + ' aria-label="Tandai ' + esc(it.name) + ' sudah dibeli">' +
-        '<span class="grow' + (it.done ? " strike" : "") + '">' + esc(it.name) + ' <span class="badge">manual</span></span>' +
-        "<strong>" + fmtQty(it.qty) + " " + esc(it.unit) + "</strong>" +
-        '<button type="button" class="edit-btn" data-action="shop-edit-manual" data-id="' + esc(it.id) + '" aria-label="Ubah ' + esc(it.name) + '">✏️</button>' +
-        '<button type="button" class="del-btn" data-action="shop-delete-manual" data-id="' + esc(it.id) + '" aria-label="Hapus ' + esc(it.name) + '">×</button></div>';
+        '<span class="grow' + (it.done ? " strike" : "") + '">' + esc(it.name) + ' <span class="badge quiet">manual</span></span>' +
+        '<span class="row-qty">' + fmtQty(it.qty) + " " + esc(it.unit) + "</span>" +
+        '<button type="button" class="edit-btn" data-action="shop-edit-manual" data-id="' + esc(it.id) + '" aria-label="Ubah ' + esc(it.name) + '">' + icon("pen") + "</button>" +
+        '<button type="button" class="del-btn" data-action="shop-delete-manual" data-id="' + esc(it.id) + '" aria-label="Hapus ' + esc(it.name) + '">' + icon("trash") + "</button></div>";
     }).join("");
-    return "<h2>🍱 Menu &amp; belanja</h2>" +
-      '<div class="weekbar"><button type="button" class="arrow-btn" data-action="week-prev" aria-label="Pekan sebelumnya" ' + (week <= 1 ? "disabled" : "") + ">‹</button>" +
+    var shopBody = (autoRows + manualRows)
+      ? autoRows + manualRows
+      : emptyState("cart", "Daftar belanja pekan ini kosong. Tambahkan item manual untuk mulai.",
+          '<button type="button" class="btn small" data-action="shop-add">' + icon("plus") + "Tambah item belanja</button>");
+    return pageHead("Menu &amp; belanja", "Sahur, takjil, dan berbuka sepekan — ketuk hari untuk mengubah menunya.") +
+      '<div class="weekbar"><button type="button" class="arrow-btn" data-action="week-prev" aria-label="Pekan sebelumnya" ' + (week <= 1 ? "disabled" : "") + ">" + icon("chevron-left") + "</button>" +
       '<span class="week-title">Pekan ' + week + "</span>" +
-      '<span class="muted">' + fmtDateShort(dayDate(days[0])) + " – " + fmtDateShort(dayDate(days[days.length - 1])) + "</span>" +
-      '<button type="button" class="arrow-btn" data-action="week-next" aria-label="Pekan berikutnya" ' + (week >= weekCount() ? "disabled" : "") + ">›</button></div>" +
-      '<div class="grid cols3">' + cards + "</div>" +
-      '<div class="card"><h3>🛒 Daftar belanja pekan ' + week + "</h3>" +
-      '<p class="muted small">Dihitung otomatis dari menu pekan ini × ' + state.settings.portions +
-      " porsi. Centang yang sudah dibeli, ubah/hapus seperlunya, atau tambah item manual (centangnya tidak hilang saat porsi diubah).</p>" +
-      (autoRows || '<p class="muted">Tidak ada bahan otomatis pekan ini.</p>') + manualRows +
-      '<div class="btn-row"><button type="button" class="btn small" data-action="shop-add">+ Tambah item belanja</button>' +
-      '<button type="button" class="btn secondary small" data-action="open-settings">Ubah porsi</button></div></div>';
+      '<span class="week-range">' + fmtDateShort(dayDate(days[0])) + " – " + fmtDateShort(dayDate(days[days.length - 1])) + "</span>" +
+      '<button type="button" class="arrow-btn" data-action="week-next" aria-label="Pekan berikutnya" ' + (week >= weekCount() ? "disabled" : "") + ">" + icon("chevron-right") + "</button></div>" +
+      '<div class="grid menu-grid" style="margin-bottom:16px">' + cards + "</div>" +
+      '<section class="card">' + cardHead("Daftar belanja pekan " + week, state.settings.portions + " porsi per menu") +
+      '<p class="muted small">Dihitung otomatis dari menu pekan ini. Centang yang sudah dibeli, ubah atau hapus seperlunya, atau tambah item manual — centang manual tidak hilang saat porsi diubah.</p>' +
+      shopBody +
+      '<div class="btn-row"><button type="button" class="btn small" data-action="shop-add">' + icon("plus") + "Tambah item belanja</button>" +
+      '<button type="button" class="btn secondary small" data-action="open-settings">Ubah porsi</button></div></section>';
   }
 
   function categoryLabel(id) {
@@ -447,30 +595,34 @@
       var plan = Number(f.plans[c.id]) || 0;
       var actual = t.byCategory[c.id] || 0;
       var pct = plan > 0 ? Math.min(100, Math.round((actual / plan) * 100)) : (actual > 0 ? 100 : 0);
-      return '<div class="bar-row"><div class="bar-head"><span>' + c.label + "</span><span>" +
+      return '<div class="bar-row"><div class="bar-head"><span>' + c.label + '</span><span class="bar-amt">' +
         rupiah(actual) + ' <span class="muted">dari rencana ' + rupiah(plan) + "</span></span></div>" +
         '<div class="progress"><div style="width:' + pct + '%"></div></div></div>';
     }).join("");
     var rows = f.expenses.slice().reverse().map(function (e) {
       return '<div class="row-item"><span class="grow"><strong>' + esc(e.desc) + '</strong><br><span class="muted small">' +
-        categoryLabel(e.category) + " · " + e.day + " Ramadan</span></span><strong>" + rupiah(e.amount) + "</strong>" +
+        categoryLabel(e.category) + " · " + e.day + " Ramadan</span></span>" +
+        '<span class="row-qty">' + rupiah(e.amount) + "</span>" +
         '<button type="button" class="del-btn" data-action="expense-delete" data-id="' + esc(e.id) +
-        '" aria-label="Hapus pengeluaran ' + esc(e.desc) + '">×</button></div>';
+        '" aria-label="Hapus pengeluaran ' + esc(e.desc) + '">' + icon("trash") + "</button></div>";
     }).join("");
-    return "<h2>💰 Keuangan Ramadan</h2>" +
-      '<div class="grid cols4">' +
-      '<div class="card"><h3>Dana tersedia</h3><div class="stat-num">' + rupiah(t.available) + '</div><p class="muted small">Dana Ramadan + THR</p></div>' +
-      '<div class="card"><h3>Terpakai</h3><div class="stat-num">' + rupiah(t.spent) + '</div><p class="muted small">' + t.percentUsed + "% dari dana</p></div>" +
-      '<div class="card"><h3>Sisa dana</h3><div class="stat-num">' + rupiah(t.remaining) + '</div><p class="muted small">Jaga sampai Lebaran ya</p></div>' +
-      '<div class="card"><h3>🤲 Sedekah</h3><div class="stat-num">' + rupiah(t.sedekah) + '</div>' +
-      '<p class="muted small">dari target ' + rupiah(f.targetSedekah) + " (" + sedekahPct + "%)</p>" +
-      '<div class="progress"><div style="width:' + sedekahPct + '%"></div></div></div></div>' +
-      '<div class="btn-row" style="margin-bottom:16px"><button type="button" class="btn" data-action="expense-add">+ Catat pengeluaran</button>' +
-      '<button type="button" class="btn gold" data-action="sedekah-add">🤲 Catat sedekah</button>' +
-      '<button type="button" class="btn secondary" data-action="finance-setup">Atur dana &amp; rencana</button></div>' +
-      '<div class="card"><h3>Rencana vs realisasi</h3>' + bars + "</div>" +
-      '<div class="card"><h3>Catatan pengeluaran</h3>' +
-      (rows || '<p class="muted">Belum ada pengeluaran tercatat.</p>') + "</div>";
+    return pageHead("Keuangan Ramadan", "Dana, THR, rencana per kategori, dan sedekah — semua tercatat di browser ini.") +
+      '<section class="card"><div class="summary-band cols-3">' +
+      '<div class="summary-cell"><div class="stat-label">Dana tersedia</div><div class="stat-num">' + rupiah(t.available) + '</div><div class="caption">Dana Ramadan + THR</div></div>' +
+      '<div class="summary-cell"><div class="stat-label">Terpakai</div><div class="stat-num">' + rupiah(t.spent) + '</div><div class="caption">' + t.percentUsed + "% dari dana</div></div>" +
+      '<div class="summary-cell"><div class="stat-label">Sisa dana</div><div class="stat-num">' + rupiah(t.remaining) + '</div><div class="caption">Jaga sampai Lebaran ya</div></div>' +
+      "</div>" +
+      '<div class="btn-row"><button type="button" class="btn" data-action="expense-add">' + icon("plus") + "Catat pengeluaran</button>" +
+      '<button type="button" class="btn secondary" data-action="finance-setup">Atur dana &amp; rencana</button></div></section>' +
+      '<div class="grid split-grid flip"><section class="card">' + cardHead("Sedekah", sedekahPct + "% dari target") +
+      '<div class="stat-num">' + rupiah(t.sedekah) + '</div>' +
+      '<p class="muted small">dari target ' + rupiah(f.targetSedekah) + "</p>" +
+      '<div class="progress gold"><div style="width:' + sedekahPct + '%"></div></div>' +
+      '<div class="btn-row"><button type="button" class="btn accent-soft small" data-action="sedekah-add">' + icon("heart") + "Catat sedekah</button></div></section>" +
+      '<section class="card">' + cardHead("Rencana vs realisasi") + bars + "</section></div>" +
+      '<section class="card">' + cardHead("Catatan pengeluaran", f.expenses.length + " catatan") +
+      (rows || emptyState("receipt", "Belum ada pengeluaran tercatat. Catat belanja atau buka bersama pertamamu.",
+        '<button type="button" class="btn small" data-action="expense-add">' + icon("plus") + "Catat pengeluaran</button>")) + "</section>";
   }
 
   function viewMudik() {
@@ -480,32 +632,33 @@
     var countdown = "";
     if (m.depart) {
       var dd = daysUntil(parseDate(m.depart));
-      countdown = dd > 0 ? dd + " hari lagi berangkat" : (dd === 0 ? "Berangkat hari ini! 🚗" : "Sudah berangkat");
+      countdown = dd > 0 ? dd + " hari lagi berangkat" : (dd === 0 ? "Berangkat hari ini" : "Sudah berangkat");
     }
     var rows = m.checklist.map(function (it) {
       return '<div class="row-item"><input type="checkbox" data-change="mudik-check" data-id="' + esc(it.id) + '"' +
         (it.done ? " checked" : "") + ' aria-label="Tandai ' + esc(it.label) + ' selesai">' +
         '<span class="grow' + (it.done ? " strike" : "") + '">' + esc(it.label) + "</span>" +
         '<button type="button" class="del-btn" data-action="mudik-delete" data-id="' + esc(it.id) +
-        '" aria-label="Hapus ' + esc(it.label) + '">×</button></div>';
+        '" aria-label="Hapus ' + esc(it.label) + '">' + icon("trash") + "</button></div>";
     }).join("");
-    return "<h2>🚗 Mudik</h2>" +
-      '<div class="card"><h3>' + (m.tujuan ? "Tujuan: " + esc(m.tujuan) : "Rencanakan mudikmu") + "</h3>" +
+    return pageHead("Mudik", "Tujuan, jadwal, biaya, dan checklist persiapan pulang kampung.") +
+      '<section class="card">' + cardHead(m.tujuan ? "Tujuan: " + esc(m.tujuan) : "Rencanakan mudikmu",
+        countdown ? '<span class="badge">' + icon("clock") + countdown + "</span>" : "") +
       (m.depart
         ? "<p>Berangkat <strong>" + fmtDate(parseDate(m.depart)) + "</strong> · " + esc(m.transport) +
-          (m.kembali ? "<br>Kembali <strong>" + fmtDate(parseDate(m.kembali)) + "</strong>" : "") +
-          '</p><p><span class="badge">⏳ ' + countdown + "</span></p>"
+          (m.kembali ? "<br>Kembali <strong>" + fmtDate(parseDate(m.kembali)) + "</strong>" : "") + "</p>"
         : '<p class="muted">Isi tujuan, tanggal berangkat &amp; kembali, dan moda transport supaya hitung mundurnya jalan.</p>') +
-      '<div class="btn-row"><button type="button" class="btn small" data-action="mudik-setup">Atur mudik</button></div></div>' +
-      '<div class="grid cols2"><div class="card"><h3>💸 Biaya mudik</h3><div class="stat-num">' + rupiah(t.mudik) + "</div>" +
+      '<div class="btn-row"><button type="button" class="btn small" data-action="mudik-setup">' + icon("pin") + "Atur mudik</button></div></section>" +
+      '<div class="grid split-grid flip"><section class="card">' + cardHead("Biaya mudik") +
+      '<div class="stat-num">' + rupiah(t.mudik) + "</div>" +
       '<p class="muted small">Total pengeluaran kategori Mudik &amp; transport.</p>' +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="mudik-cost">Catat biaya</button></div></div>' +
-      '<div class="card"><h3>🧳 Persiapan mudik (' + doneCount + "/" + m.checklist.length + ")</h3>" +
+      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="mudik-cost">' + icon("plus") + "Catat biaya</button></div></section>" +
+      '<section class="card">' + cardHead("Persiapan mudik", doneCount + " dari " + m.checklist.length + " selesai") +
       '<div class="progress"><div style="width:' + (m.checklist.length ? Math.round((doneCount / m.checklist.length) * 100) : 0) + '%"></div></div>' +
-      rows +
+      (rows || emptyState("checklist", "Checklist kosong. Tambahkan persiapan pertamamu di bawah ini.", "")) +
       '<form data-form="mudik-add"><label for="newMudik">Tambah persiapan</label>' +
-      '<div style="display:flex;gap:8px"><input id="newMudik" name="label" maxlength="60" placeholder="cth. Titip kunci ke tetangga" required>' +
-      '<button type="submit" class="btn small" style="flex:none">Tambah</button></div></form></div></div>';
+      '<div class="inline-form"><input id="newMudik" name="label" maxlength="60" placeholder="cth. Titip kunci ke tetangga" required>' +
+      '<button type="submit" class="btn small">' + icon("plus") + "Tambah</button></div></form></section></div>";
   }
 
   function viewRekap() {
@@ -518,29 +671,34 @@
     var itemBars = ibadahItems().map(function (it) {
       var count = 0;
       for (var dd = 1; dd <= dur; dd++) if (dayData(dd).ibadah[it.id]) count++;
-      return '<div class="bar-row"><div class="bar-head"><span>' + esc(it.icon || "✨") + " " + esc(it.label) +
-        "</span><span>" + count + " dari " + dur + ' hari</span></div><div class="progress"><div style="width:' +
-        Math.round((count / dur) * 100) + '%"></div></div></div>';
+      return '<div class="bar-row"><div class="bar-head"><span>' + esc(it.label) +
+        '</span><span class="bar-amt">' + count + ' <span class="muted">dari ' + dur + ' hari</span></span></div>' +
+        '<div class="progress"><div style="width:' + Math.round((count / dur) * 100) + '%"></div></div></div>';
     }).join("");
     var rows = "";
     for (var day = 1; day <= dur; day++) {
       var dd2 = dayData(day);
-      rows += "<tr><td><strong>" + day + " Ramadan</strong><br><span class=\"muted small\">" + fmtDateShort(dayDate(day)) + "</span></td>" +
+      var isToday = toISO(dayDate(day)) === toISO(new Date());
+      rows += '<tr' + (isToday ? ' class="today-row"' : "") + "><td><strong>" + day + " Ramadan</strong>" +
+        (isToday ? ' <span class="badge quiet">hari ini</span>' : "") +
+        '<br><span class="muted small">' + fmtDateShort(dayDate(day)) + "</span></td>" +
         "<td>" + ibadahDone(day) + "/" + ibadahItems().length + "</td>" +
         "<td>" + (dd2.tilawah || 0) + " hal.</td>" +
-        "<td>" + (dd2.reflection && dd2.reflection.trim() ? "Tercatat ✓" : "—") + "</td></tr>";
+        "<td>" + (dd2.reflection && dd2.reflection.trim() ? icon("check") + ' <span class="small">Tercatat</span>' : '<span class="muted">—</span>') + "</td></tr>";
     }
-    return "<h2>📊 Rekap perjalanan Ramadan</h2>" +
-      '<p class="muted">⏳ ' + (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Idulfitri telah tiba") +
-      " · Perkiraan Idulfitri " + fmtDate(idulfitriDate()) + " (menunggu isbat).</p>" +
-      '<div class="grid cols4">' +
-      '<div class="card"><h3>🌙 Puasa</h3><div class="stat-num">' + puasa + ' <span class="muted" style="font-size:1rem">dari ' + dur + " hari</span></div></div>" +
-      '<div class="card"><h3>📖 Tilawah</h3><div class="stat-num">' + k.read + ' <span class="muted" style="font-size:1rem">halaman (' + k.percent + "%)</span></div></div>" +
-      '<div class="card"><h3>🤲 Sedekah</h3><div class="stat-num">' + rupiah(t.sedekah) + '</div><p class="muted small">dari target ' + rupiah(state.finance.targetSedekah) + "</p></div>" +
-      '<div class="card"><h3>💰 Pengeluaran</h3><div class="stat-num">' + rupiah(t.spent) + '</div><p class="muted small">sisa dana ' + rupiah(t.remaining) + "</p></div></div>" +
-      '<div class="card"><h3>Catatan ibadah per amalan</h3>' + itemBars + "</div>" +
-      '<div class="card"><h3>Rincian per hari</h3><div style="overflow-x:auto"><table class="rekap">' +
-      "<thead><tr><th>Hari</th><th>Ibadah</th><th>Tilawah</th><th>Refleksi</th></tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+    return pageHead("Rekap perjalanan Ramadan",
+      (toFitri > 0 ? toFitri + " hari menuju Idulfitri" : "Idulfitri telah tiba") +
+      " · perkiraan Idulfitri " + fmtDate(idulfitriDate()) + " (menunggu isbat).") +
+      '<section class="card"><div class="summary-band cols-4">' +
+      '<div class="summary-cell"><div class="stat-label">Puasa</div><div class="stat-num">' + puasa + ' <span class="stat-unit">dari ' + dur + ' hari</span></div></div>' +
+      '<div class="summary-cell"><div class="stat-label">Tilawah</div><div class="stat-num">' + k.read + ' <span class="stat-unit">halaman · ' + k.percent + '%</span></div></div>' +
+      '<div class="summary-cell"><div class="stat-label">Sedekah</div><div class="stat-num">' + rupiah(t.sedekah) + '</div><div class="caption">dari target ' + rupiah(state.finance.targetSedekah) + "</div></div>" +
+      '<div class="summary-cell"><div class="stat-label">Pengeluaran</div><div class="stat-num">' + rupiah(t.spent) + '</div><div class="caption">sisa dana ' + rupiah(t.remaining) + "</div></div>" +
+      "</div></section>" +
+      '<div class="grid split-grid flip"><section class="card">' + cardHead("Catatan ibadah per amalan") + itemBars + "</section>" +
+      '<section class="card">' + cardHead("Rincian per hari") +
+      '<div class="table-wrap"><table class="rekap">' +
+      "<thead><tr><th>Hari</th><th>Ibadah</th><th>Tilawah</th><th>Refleksi</th></tr></thead><tbody>" + rows + "</tbody></table></div></section></div>";
   }
 
   var VIEWS = { beranda: viewBeranda, ibadah: viewIbadah, menu: viewMenu, keuangan: viewKeuangan, mudik: viewMudik, rekap: viewRekap };
@@ -561,7 +719,7 @@
     root.innerHTML = '<div class="modal-backdrop" data-action="modal-backdrop"><div class="modal' + (wide ? " wide" : "") +
       '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
       '<div class="modal-head"><h2>' + esc(title) + '</h2>' +
-      '<button type="button" class="modal-close" data-action="modal-close" aria-label="Tutup">✕</button></div>' +
+      '<button type="button" class="modal-close" data-action="modal-close" aria-label="Tutup">' + icon("x") + '</button></div>' +
       bodyHtml + "</div></div>";
     var first = root.querySelector("input,select,textarea,button:not(.modal-close)");
     if (first) first.focus();
@@ -610,14 +768,14 @@
     var opts = list.map(function (m) {
       return '<option value="' + m.id + '"' + (m.id === currentId ? " selected" : "") + ">" + esc(m.name) + "</option>";
     }).join("");
-    return opts + '<option value="__custom"' + (currentId === "__custom" ? " selected" : "") + ">✍️ Tulis menu sendiri…</option>";
+    return opts + '<option value="__custom"' + (currentId === "__custom" ? " selected" : "") + ">Tulis menu sendiri…</option>";
   }
   function ingredientRows(bahan) {
     var rows = (bahan && bahan.length ? bahan : [["", 1, ""]]).map(function (b) {
       return '<div class="ing-row"><input name="ing-name" placeholder="Nama bahan" value="' + esc(b[0]) + '" aria-label="Nama bahan">' +
         '<input name="ing-qty" type="number" min="0" step="any" value="' + b[1] + '" aria-label="Jumlah per porsi">' +
         '<input name="ing-unit" placeholder="Satuan" value="' + esc(b[2]) + '" aria-label="Satuan">' +
-        '<button type="button" class="del-btn" data-action="ing-remove" aria-label="Hapus baris bahan">×</button></div>';
+        '<button type="button" class="del-btn" data-action="ing-remove" aria-label="Hapus baris bahan">' + icon("trash") + '</button></div>';
     }).join("");
     return rows;
   }
@@ -626,8 +784,8 @@
     var sections = SLOTS.map(function (s) {
       var menu = menuFor(day, s[0]);
       var isCustom = menu.kind === "custom";
-      return "<fieldset style=\"border:1.5px solid var(--border);border-radius:14px;margin:14px 0;padding:6px 14px 14px\">" +
-        "<legend style=\"font-weight:800;padding:0 6px\">" + s[1] + "</legend>" +
+      return '<fieldset class="slot-field">' +
+        "<legend>" + s[1] + "</legend>" +
         '<label for="menu-' + s[0] + '">Pilih menu ' + s[1].toLowerCase() + "</label>" +
         '<select id="menu-' + s[0] + '" name="menu-' + s[0] + '" data-change="menu-select" data-slot="' + s[0] + '">' +
         menuOptions(s[0], isCustom ? "__custom" : menu.id) + "</select>" +
@@ -637,7 +795,7 @@
         (isCustom ? esc(menu.name) : "") + '" placeholder="cth. Nasi ayam kampung">' +
         '<label>Bahan per 1 porsi (untuk daftar belanja)</label>' +
         '<div id="ings-' + s[0] + '">' + ingredientRows(isCustom ? menu.bahan : []) + "</div>" +
-        '<button type="button" class="btn secondary small" data-action="ing-add" data-slot="' + s[0] + '">+ Tambah bahan</button>' +
+        '<button type="button" class="btn secondary small" data-action="ing-add" data-slot="' + s[0] + '">' + icon("plus") + "Tambah bahan</button>" +
         "</div></fieldset>";
     }).join("");
     openModal("Ubah menu " + day + " Ramadan",
@@ -744,13 +902,13 @@
       '<p class="muted small">Catatan tersimpan per nomor hari Ramadan. Mengganti durasi ke 29 hari menyembunyikan data hari ke-30 dari rekap, tapi datanya tetap tersimpan. Tanggal awal &amp; Idulfitri adalah perkiraan — sesuaikan setelah isbat.</p>' +
       '<div class="btn-row"><button type="submit" class="btn">Simpan pengaturan</button>' +
       '<button type="button" class="btn secondary" data-action="modal-close">Batal</button></div></form>' +
-      "<hr style=\"border:0;border-top:1px solid var(--border);margin:20px 0\">" +
-      "<h3>💾 Cadangan data</h3>" +
+      '<hr class="sep">' +
+      '<h3 style="font-size:1rem;font-weight:650;display:flex;align-items:center;gap:8px">' + icon("database") + "Cadangan data</h3>" +
       '<p class="muted small">Data hanya ada di browser ini. Ekspor JSON secara berkala, terutama sebelum ganti perangkat. File cadangan <strong>tidak terenkripsi</strong> — simpan di tempat aman.</p>' +
-      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="backup-export">⬇️ Ekspor JSON</button>' +
-      '<label class="btn secondary small" for="importFile" style="margin:0">⬆️ Pulihkan JSON</label>' +
+      '<div class="btn-row"><button type="button" class="btn secondary small" data-action="backup-export">' + icon("download") + 'Ekspor JSON</button>' +
+      '<label class="btn secondary small" for="importFile" style="margin:0">' + icon("upload") + 'Pulihkan JSON</label>' +
       '<input id="importFile" type="file" accept="application/json,.json" hidden>' +
-      '<button type="button" class="btn danger small" data-action="reset-confirm">Hapus semua data</button></div>');
+      '<button type="button" class="btn danger small" data-action="reset-confirm">' + icon("trash") + 'Hapus semua data</button></div>');
     var fileInput = document.getElementById("importFile");
     fileInput.addEventListener("change", function () {
       if (fileInput.files && fileInput.files[0]) importBackup(fileInput.files[0]);
@@ -765,7 +923,7 @@
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    toast("Cadangan JSON diunduh 💾");
+    toast("Cadangan JSON diunduh");
   }
   function importBackup(file) {
     var reader = new FileReader();
@@ -784,17 +942,17 @@
           state = load();
           closeModal();
           render();
-          toast("Cadangan dipulihkan ✅");
+          toast("Cadangan dipulihkan");
         });
       } catch (e) {
-        toast("File cadangan tidak valid ⚠️");
+        toast("File cadangan tidak valid");
       }
     };
     reader.readAsText(file);
   }
   function openGuide() {
     openModal("Panduan & privasi",
-      "<h3>Cara memakai</h3>" +
+      '<div class="guide"><h3>Cara memakai</h3>' +
       "<p><strong>Beranda</strong> — ringkasan hari terpilih: jadwal salat, ibadah, tilawah, menu, dan Kampung Ramadan. Hari yang dipilih berlaku di semua tab; ganti lewat tombol ‹ › atau “Pilih hari”.</p>" +
       "<p><strong>Kampung Ramadan</strong> — tiap amalan yang dicentang menyalakan satu lentera di kampung. Geser untuk memutar 360°.</p>" +
       "<p><strong>Ibadah</strong> — centang 8 amalan dasar, tambah amalanmu sendiri, pakai penghitung zikir, catat halaman tilawah (saran halaman per hari dihitung otomatis), dan tulis refleksi.</p>" +
@@ -804,7 +962,7 @@
       "<p><strong>Rekap</strong> — ringkasan puasa, tilawah, sedekah, pengeluaran, dan rincian 30 hari.</p>" +
       "<h3>Jadwal salat</h3><p>Jadwal di aplikasi ini <strong>perkiraan</strong> dari perhitungan posisi matahari untuk kota pilihanmu, bukan jadwal resmi. Ikuti jadwal masjid setempat; bila berbeda, atur jadwal manual per hari.</p>" +
       "<h3>Privasi &amp; data</h3><p>Tidak ada akun dan tidak ada server: semua catatan tersimpan di <strong>browser perangkat ini</strong> (localStorage) dan tidak dikirim ke mana pun. Konsekuensinya: ganti browser/perangkat berarti data tidak ikut — ekspor JSON di Pengaturan untuk cadangan, lalu pulihkan di perangkat baru. Hindari mode privat/incognito karena data bisa terhapus saat browser ditutup, dan jangan mengedit di dua tab sekaligus.</p>" +
-      '<div class="btn-row"><button type="button" class="btn" data-action="modal-close">Mengerti</button></div>', true);
+      '<div class="btn-row"><button type="button" class="btn" data-action="modal-close">Mengerti</button></div></div>', true);
   }
 
   /* ---------- Kampung Ramadan (canvas isometrik prosedural) ---------- */
@@ -813,15 +971,15 @@
     var day = state.selectedDay;
     var total = ibadahItems().length;
     var done = ibadahDone(day);
-    openModal("🏘️ Kampung Ramadan",
+    openModal("Kampung Ramadan",
       '<canvas id="kampungCanvas" width="760" height="460" aria-label="Desa Ramadan isometrik dengan ' +
       done + " dari " + total + ' lentera menyala"></canvas>' +
-      '<p class="muted" style="text-align:center">🏮 ' + done + " dari " + total +
-      " lentera menyala di " + day + " Ramadan. Centang amalan hari ini untuk menyalakan lentera berikutnya.</p>" +
+      '<p class="kampung-caption">' + icon("lantern") + "<span>" + done + " dari " + total +
+      " lentera menyala di " + day + " Ramadan. Centang amalan hari ini untuk menyalakan lentera berikutnya.</span></p>" +
       '<div class="btn-row" style="justify-content:center">' +
-      '<button type="button" class="btn secondary small" data-action="kampung-left">⟲ Putar kiri</button>' +
-      '<button type="button" class="btn secondary small" data-action="kampung-right">Putar kanan ⟳</button></div>' +
-      '<p class="muted small" style="text-align:center">Geser (drag/swipe) pada gambar untuk memutar 360°.</p>', true);
+      '<button type="button" class="btn secondary small" data-action="kampung-left">' + icon("rotate-left") + 'Putar kiri</button>' +
+      '<button type="button" class="btn secondary small" data-action="kampung-right">Putar kanan' + icon("rotate-right") + '</button></div>' +
+      '<p class="caption" style="text-align:center;margin-top:10px">Geser pada gambar untuk memutar 360°.</p>', true);
     drawKampung();
     var canvas = document.getElementById("kampungCanvas");
     var dragging = false, lastX = 0;
@@ -845,7 +1003,7 @@
     var done = ibadahDone(day);
     // langit malam
     var sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#081f33"); sky.addColorStop(0.7, "#0e3a4d"); sky.addColorStop(1, "#14532d");
+    sky.addColorStop(0, "#052E26"); sky.addColorStop(0.7, "#073F35"); sky.addColorStop(1, "#0B5D4E");
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     // bintang (posisi tetap)
     ctx.fillStyle = "rgba(255,240,200,.85)";
@@ -856,7 +1014,7 @@
     // bulan sabit
     ctx.fillStyle = "#f6d47c";
     ctx.beginPath(); ctx.arc(W - 86, 64, 27, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#0a2a40";
+    ctx.fillStyle = "#073F35";
     ctx.beginPath(); ctx.arc(W - 98, 56, 24, 0, Math.PI * 2); ctx.fill();
 
     var cosA = Math.cos(kampungAngle), sinA = Math.sin(kampungAngle);
@@ -906,7 +1064,7 @@
       ctx.beginPath(); ctx.moveTo(cTop[0], cTop[1] - 78); ctx.lineTo(cTop[0], cTop[1] - 98); ctx.stroke();
       ctx.fillStyle = "#e9b44c";
       ctx.beginPath(); ctx.arc(cTop[0], cTop[1] - 104, 8, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#0e3a4d";
+      ctx.fillStyle = "#073F35";
       ctx.beginPath(); ctx.arc(cTop[0] - 4, cTop[1] - 108, 7, 0, Math.PI * 2); ctx.fill();
       // menara
       [[-1.75, -1.75], [1.45, -1.75], [-1.75, 1.45], [1.45, 1.45]].forEach(function (m) {
@@ -1017,7 +1175,7 @@
         var id = btn.getAttribute("data-id");
         d.ibadah[id] = !d.ibadah[id];
         render();
-        toast(d.ibadah[id] ? "MasyaAllah, tercatat ✓ 🏮" : "Centang dilepas");
+        toast(d.ibadah[id] ? "MasyaAllah, tercatat" : "Centang dilepas");
         break;
       }
       case "ibadah-delete": {
@@ -1132,19 +1290,19 @@
     var day = state.selectedDay;
     if (kind === "tilawah") {
       dayData(day).tilawah = Math.max(0, Number(fd.get("pages")) || 0);
-      closeModal(); render(); toast("Bacaan tercatat 📖");
+      closeModal(); render(); toast("Bacaan tercatat");
     } else if (kind === "reflection") {
       dayData(day).reflection = String(fd.get("text") || "").trim();
-      closeModal(); render(); toast("Refleksi tersimpan 💭");
+      closeModal(); render(); toast("Refleksi tersimpan");
     } else if (kind === "prayer-manual") {
       var times = {};
       PRAYER_KEYS.forEach(function (pk) { times[pk[0]] = String(fd.get(pk[0])); });
       state.manualPrayer[toISO(dayDate(day)) + "|" + state.settings.city] = times;
-      closeModal(); render(); toast("Jadwal manual tersimpan 🕌");
+      closeModal(); render(); toast("Jadwal manual tersimpan");
     } else if (kind === "ibadah-add") {
       var label = String(fd.get("label") || "").trim();
       if (label) {
-        state.customIbadah.push({ id: uid("ibadah"), label: label, icon: "✨" });
+        state.customIbadah.push({ id: uid("ibadah"), label: label, icon: "sparkle" });
         render(); toast("Amalan “" + label + "” ditambahkan");
       }
     } else if (kind === "menu-edit") {
@@ -1172,7 +1330,7 @@
         }
       });
       state.selectedDay = mDay;
-      closeModal(); render(); toast("Menu tersimpan 🍱");
+      closeModal(); render(); toast("Menu tersimpan");
     } else if (kind === "shop-item") {
       var itemKind = form.getAttribute("data-kind");
       var ref = form.getAttribute("data-ref");
@@ -1189,7 +1347,7 @@
       } else {
         state.shopping.manual.push(Object.assign({ id: uid("belanja"), done: false }, data));
       }
-      closeModal(); render(); toast("Daftar belanja diperbarui 🛒");
+      closeModal(); render(); toast("Daftar belanja diperbarui");
     } else if (kind === "finance-setup") {
       var f = state.finance;
       f.dana = Number(fd.get("dana")) || 0;
@@ -1199,7 +1357,7 @@
       f.plans.hadiah = Number(fd.get("plan-hadiah")) || 0;
       f.plans.sedekah = Number(fd.get("plan-sedekah")) || 0;
       f.targetSedekah = Number(fd.get("targetSedekah")) || 0;
-      closeModal(); render(); toast("Dana & rencana tersimpan 💰");
+      closeModal(); render(); toast("Dana & rencana tersimpan");
     } else if (kind === "expense") {
       state.finance.expenses.push({
         id: uid("pengeluaran"),
@@ -1208,18 +1366,18 @@
         category: String(fd.get("category")),
         day: Number(fd.get("day")) || day
       });
-      closeModal(); render(); toast("Pengeluaran tercatat ✓");
+      closeModal(); render(); toast("Pengeluaran tercatat");
     } else if (kind === "mudik-setup") {
       state.mudik.tujuan = String(fd.get("tujuan") || "").trim();
       state.mudik.depart = String(fd.get("depart") || "");
       state.mudik.kembali = String(fd.get("kembali") || "");
       state.mudik.transport = String(fd.get("transport"));
-      closeModal(); render(); toast("Rencana mudik tersimpan 🚗");
+      closeModal(); render(); toast("Rencana mudik tersimpan");
     } else if (kind === "mudik-add") {
       var mLabel = String(fd.get("label") || "").trim();
       if (mLabel) {
         state.mudik.checklist.push({ id: uid("mudik"), label: mLabel, done: false });
-        render(); toast("Persiapan ditambahkan 🧳");
+        render(); toast("Persiapan ditambahkan");
       }
     } else if (kind === "settings") {
       var s = state.settings;
@@ -1232,7 +1390,7 @@
       s.dark = fd.get("dark") === "on";
       if (state.selectedDay > s.duration) state.selectedDay = s.duration;
       state.week = Math.min(state.week, weekCount());
-      closeModal(); render(); toast("Pengaturan tersimpan ⚙️");
+      closeModal(); render(); toast("Pengaturan tersimpan");
     }
   });
 
@@ -1241,6 +1399,9 @@
   });
 
   /* ---------- Inisialisasi ---------- */
+  document.querySelectorAll("[data-icon]").forEach(function (el) {
+    el.innerHTML = icon(el.getAttribute("data-icon"));
+  });
   document.getElementById("cityBtn").addEventListener("click", openSettings);
   document.getElementById("guideBtn").addEventListener("click", openGuide);
   document.getElementById("guideBtn2").addEventListener("click", openGuide);

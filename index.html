@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="Ramadan Planner 2027 — pendamping ibadah, menu, keuangan, sedekah, dan mudik selama Ramadan. Gratis, tanpa login, data tersimpan di browser kamu.">
-<meta name="theme-color" content="#0b5e52">
+<meta name="theme-color" content="#073F35">
 <title>Ramadan Planner 2027</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,9 +25,9 @@
     <button type="button" data-nav="rekap">Rekap</button>
   </nav>
   <div class="top-actions">
-    <button type="button" class="chip-btn" id="cityBtn" title="Kota jadwal salat — klik untuk mengubah di Pengaturan">📍 <span id="cityLabel">Jakarta</span></button>
-    <button type="button" class="icon-btn" id="guideBtn" aria-label="Panduan penggunaan" title="Panduan">?</button>
-    <button type="button" class="icon-btn" id="settingsBtn" aria-label="Pengaturan" title="Pengaturan">⚙</button>
+    <button type="button" class="chip-btn" id="cityBtn" title="Kota jadwal salat — klik untuk mengubah di Pengaturan"><span data-icon="pin"></span><span id="cityLabel">Jakarta</span></button>
+    <button type="button" class="icon-btn" id="guideBtn" aria-label="Panduan penggunaan" title="Panduan"><span data-icon="help"></span></button>
+    <button type="button" class="icon-btn" id="settingsBtn" aria-label="Pengaturan" title="Pengaturan"><span data-icon="settings"></span></button>
   </div>
 </header>
 
@@ -42,12 +42,12 @@
 </footer>
 
 <nav class="bottomnav" aria-label="Navigasi bawah">
-  <button type="button" data-nav="beranda"><span aria-hidden="true">🏠</span>Beranda</button>
-  <button type="button" data-nav="ibadah"><span aria-hidden="true">🕌</span>Ibadah</button>
-  <button type="button" data-nav="menu"><span aria-hidden="true">🍱</span>Menu</button>
-  <button type="button" data-nav="keuangan"><span aria-hidden="true">💰</span>Keuangan</button>
-  <button type="button" data-nav="mudik"><span aria-hidden="true">🚗</span>Mudik</button>
-  <button type="button" data-nav="rekap"><span aria-hidden="true">📊</span>Rekap</button>
+  <button type="button" data-nav="beranda"><span aria-hidden="true"><span data-icon="home"></span></span>Beranda</button>
+  <button type="button" data-nav="ibadah"><span aria-hidden="true"><span data-icon="mosque"></span></span>Ibadah</button>
+  <button type="button" data-nav="menu"><span aria-hidden="true"><span data-icon="utensils"></span></span>Menu</button>
+  <button type="button" data-nav="keuangan"><span aria-hidden="true"><span data-icon="wallet"></span></span>Keuangan</button>
+  <button type="button" data-nav="mudik"><span aria-hidden="true"><span data-icon="car"></span></span>Mudik</button>
+  <button type="button" data-nav="rekap"><span aria-hidden="true"><span data-icon="chart"></span></span>Rekap</button>
 </nav>
 
 <div id="modalRoot"></div>

@@ -50,14 +50,14 @@
   });
 
   var IBADAH_DEFAULT = [
-    { id: "puasa", label: "Puasa", icon: "🌙" },
-    { id: "subuh", label: "Subuh", icon: "🌅" },
-    { id: "zuhur", label: "Zuhur", icon: "☀️" },
-    { id: "asar", label: "Asar", icon: "🌤️" },
-    { id: "magrib", label: "Magrib", icon: "🌇" },
-    { id: "isya", label: "Isya", icon: "🌃" },
-    { id: "tarawih", label: "Tarawih", icon: "🕌" },
-    { id: "zikir", label: "Zikir", icon: "📿" }
+    { id: "puasa", label: "Puasa", icon: "moon" },
+    { id: "subuh", label: "Subuh", icon: "sunrise" },
+    { id: "zuhur", label: "Zuhur", icon: "sun" },
+    { id: "asar", label: "Asar", icon: "cloud-sun" },
+    { id: "magrib", label: "Magrib", icon: "sunset" },
+    { id: "isya", label: "Isya", icon: "stars" },
+    { id: "tarawih", label: "Tarawih", icon: "mosque" },
+    { id: "zikir", label: "Zikir", icon: "beads" }
   ];
 
   // Menu utama (sahur & berbuka). Jumlah bahan per 1 porsi.

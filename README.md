@@ -1,4 +1,4 @@
-# 🌙 Ramadan Planner 2027
+# Ramadan Planner 2027
 
 Aplikasi web gratis untuk menemani Ramadan: ibadah harian, target khatam,
 jadwal imsak & salat, menu sahur–takjil–berbuka, daftar belanja otomatis,
@@ -91,6 +91,7 @@ membuka tautannya di Chrome/Safari tanpa instalasi.
 
 ```
 .
+├── DESIGN.md                # sistem desain (token warna, tipografi, komponen)
 ├── index.html               # kerangka halaman
 ├── manifest.webmanifest     # metadata PWA sederhana
 ├── assets/
@@ -111,4 +112,4 @@ membuka tautannya di Chrome/Safari tanpa instalasi.
   Asar bayangan 1×, Imsak = Subuh − 10 menit). Untuk kepastian, ikuti
   jadwal resmi/masjid setempat dan gunakan fitur jadwal manual bila perlu.
 
-Semoga bermanfaat dan menjadi ladang pahala. 🤲
+Semoga bermanfaat dan menjadi ladang pahala.
